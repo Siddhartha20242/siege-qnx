@@ -76,8 +76,8 @@ requests. The detector is a single-threaded server: QNX delivers messages to a s
 first, so the camera's priority-10 frames wait behind the flood, and each request costs the detector real CPU. While
 it serves a request the detector also runs at the sender's priority; `pidin` showed it at 30 in 36 of 44 samples.
 A control experiment removed the boost (the detector's channel keeps its own priority, and `pidin` confirmed it stayed at 10): the
-flood **still failed 10 of 10**, and the pipeline went completely silent instead of stalling for about 600 ms
-([`docs/mechanism-control.md`](docs/mechanism-control.md); 10 runs, so provisional, and the change in failure shape is
+flood **still failed 30 of 30**, and the pipeline went completely silent instead of stalling for about 550 ms
+([`docs/mechanism-control.md`](docs/mechanism-control.md); 30 of 30 runs, QEMU, and the change in failure shape is
 unexplained). So the boost is not necessary for the failure; whether it adds to it is not shown. The saved
 priority-by-rate grid is consistent with this but cannot separate the two ([`docs/frontier.md`](docs/frontier.md)). A kernel trace of the
 same run shows the attacker using 0.4% of the CPU and the detector one whole CPU
