@@ -1,0 +1,25 @@
+{
+ "open": {
+  "output": [
+   "1"
+  ],
+  "refused": false,
+  "raised": true
+ },
+ "minimal": {
+  "output": [
+   "on: Operation not permitted (sleep)",
+   "0"
+  ],
+  "refused": true,
+  "raised": false
+ },
+ "bare": {
+  "output": [
+   "on: Operation not permitted (sleep)",
+   "0"
+  ],
+  "refused": true,
+  "raised": false
+ }
+}

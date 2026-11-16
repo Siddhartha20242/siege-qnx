@@ -97,8 +97,8 @@ but we kept them in `secpol-least` to be safe.
 all (`bare`, an extra control variant) also passed the supervised-kill run 6 of 6. That means this pipeline, on the paths we ran, does not
 use any ability the policy gates. It cannot tell us the probes can detect a missing ability, so a **positive control** was run separately:
 asking for priority 100 (above the unprivileged limit) works in a process of the open-policy type and is refused with
-"Operation not permitted" in a process of the zero-ability detector type (run by hand, so no output file was saved;
-[`tools/positive_control.py`](../tools/positive_control.py) repeats it and saves it). So the type really is enforced, and the pipeline simply did not
+"Operation not permitted" in a process of the zero-ability detector type ([`tools/positive_control.py`](../tools/positive_control.py), saved in
+[`results/positive-control.json`](results/positive-control.json): the open type raised to 100, both zero-ability types were refused). So the type really is enforced, and the pipeline simply did not
 need what it lacks. The policy statements it does need are the channel rules and `allow_attach`.
 
 **Removing `priority` does not cap priority; granting it with a range does.** Under the zero-ability types the supervisor still ran at
