@@ -118,6 +118,12 @@ int main(int argc, char **argv)
     uint8_t reply;
     shared_lock_t *lock = NULL;
     uint32_t frames_seen = 0, lock_count = 0;
+    /* DET_BIND_SENDER=1: only the process that sent the first frame (the camera) may use the detector. QNX gives the server the
+     * sender's pid in _msg_info on every receive, and a client cannot forge it. A first-sender rule is simple, not strong: if another
+     * process sent the first frame after a restart it would be trusted. Off by default; see docs/forged-messages.md. */
+    int bind_sender = getenv("DET_BIND_SENDER") && atoi(getenv("DET_BIND_SENDER")) > 0;
+    pid_t cam_pid = 0;
+    uint32_t rejected_senders = 0;
     uint64_t lock_wait_max_ns = 0, lock_wait_total_ns = 0;
 
     for (;;) {
@@ -135,6 +141,11 @@ int main(int argc, char **argv)
         if (info.msglen < (int)sizeof f.type || (f.type != MSG_STOP && info.msglen < (int)sizeof f)) {
             MsgError(rcvid, EBADMSG);
             continue;
+        }
+
+        if (bind_sender) {
+            if (cam_pid == 0 && f.type == MSG_FRAME) cam_pid = info.pid;
+            else if (cam_pid != 0 && info.pid != cam_pid) { MsgError(rcvid, EPERM); rejected_senders++; continue; }
         }
 
         if (f.type == MSG_STOP) {
@@ -199,6 +210,7 @@ int main(int argc, char **argv)
         timeout_send_reply(IPC_TIMEOUT_NS);
         MsgSend(ctl, &d, sizeof d, &reply, sizeof reply);
     }
+    if (bind_sender) printf("DET rejected_senders=%u\n", rejected_senders);
     if (lock_count)
         printf("DET shared lock: taken %u times, longest wait %llu us, total wait %llu us\n", lock_count,
                (unsigned long long)(lock_wait_max_ns / 1000), (unsigned long long)(lock_wait_total_ns / 1000));

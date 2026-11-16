@@ -1,0 +1,14 @@
+{
+ "host idle": {
+  "runs": 20,
+  "unparsed": 0,
+  "failed": 1,
+  "tails": []
+ },
+ "host saturated (11 busy-loop processes)": {
+  "runs": 20,
+  "unparsed": 0,
+  "failed": 9,
+  "tails": []
+ }
+}

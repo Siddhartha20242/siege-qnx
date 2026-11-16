@@ -1,0 +1,38 @@
+{
+ "fortress_priorities_asked_40_40_40_supervisor_50": {
+  "controller": 40,
+  "supervisor": 50,
+  "detector": 40,
+  "frame_src": 40
+ },
+ "traceevent_under_lockdown": {
+  "error_lines": [],
+  "stalls_seen": true
+ },
+ "squat_reply_timeout": [
+  {
+   "src": [
+    "300",
+    "99",
+    "201"
+   ],
+   "atk": "ATK mode=squat attempts=374 won=1 won_after_ms=981 messages_swallowed=1\r"
+  },
+  {
+   "src": [
+    "300",
+    "99",
+    "201"
+   ],
+   "atk": "ATK mode=squat attempts=394 won=1 won_after_ms=980 messages_swallowed=1\r"
+  },
+  {
+   "src": [
+    "300",
+    "98",
+    "202"
+   ],
+   "atk": "ATK mode=squat attempts=384 won=1 won_after_ms=975 messages_swallowed=1\r"
+  }
+ ]
+}

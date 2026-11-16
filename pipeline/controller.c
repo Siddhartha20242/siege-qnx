@@ -159,6 +159,12 @@ int main(int argc, char **argv)
     uint32_t unsure_bits = 0, safe_entries = 0, safe_frames = 0;
     uint64_t first_unsure_ns = 0, tts_sum_ms = 0;
     int in_safe = 0;
+    /* SAFE_SILENT=1: also enter the advisory safe state when no detection arrives for STALL_NS (100 ms). The gate above is evaluated
+     * only when a detection arrives, so a detector that has gone silent could never trigger it. */
+    int safe_silent_on = getenv("SAFE_SILENT") && atoi(getenv("SAFE_SILENT")) > 0;
+    int silent_safe = 0;
+    uint32_t silent_entries = 0;
+    uint64_t silent_ms_sum = 0;
     if (getenv("SCORE_BAND") && sscanf(getenv("SCORE_BAND"), "%d:%d", &gate_lo, &gate_hi) == 2) gate_on = 1;
     uint32_t trailing = 0, end_gap_ms = 0;      /* frames lost after the last one seen; silence before STOP */
     int strict = getenv("STRICT") && atoi(getenv("STRICT")) > 0;   /* STRICT=1: also count outage and trailing losses */
@@ -187,6 +193,12 @@ int main(int argc, char **argv)
             if (started) {
                 all.stalls++; win.stalls++;
                 trace_mark("stall", all.stalls, (unsigned)((now_ns() - last) / 1000000ULL));
+                if (safe_silent_on && !silent_safe) {
+                    uint64_t ms = (now_ns() - last) / 1000000ULL;
+                    silent_safe = 1; silent_entries++; silent_ms_sum += ms;
+                    printf("SAFE enter reason=silent ms_since_last_detection=%llu\n", (unsigned long long)ms);
+                    trace_mark("safe", 0, (unsigned)ms);
+                }
                 if (now_ns() - last > ABANDON_NS) { abandoned = 1; break; }
             }
             continue;
@@ -238,6 +250,10 @@ int main(int argc, char **argv)
             }
         }
         expect = m.d.seq + 1;
+        if (silent_safe) {
+            silent_safe = 0;
+            printf("SAFE clear reason=detections_resumed seq=%u\n", (unsigned)m.d.seq);
+        }
 
         /* Proportional steering toward the frame centre. */
         cmd = (int16_t)((m.d.x - FRAME_W / 2) * 4);
@@ -320,6 +336,7 @@ int main(int argc, char **argv)
     printf("FINAL t=%u frames=%u late=%u lost=%u stalls=%u p50_us=%u p99_us=%u max_us=%u outages=%u outage_frames=%u max_gap_ms=%u abandoned=%d checked=%u wrong=%u\n",
            secs, all.frames, all.late, all.lost, all.stalls, p.p50, p.p99, p.mx,
            outages, outage_frames, max_gap_ms, abandoned, checked, wrong);
+    if (safe_silent_on) printf("SAFE_SILENT entries=%u mean_ms_to_enter=%u\n", silent_entries, silent_entries ? (unsigned)(silent_ms_sum / silent_entries) : 0u);
     if (gate_on) printf("GATE band=%d:%d flagged_wrong=%u flagged_right=%u silent_wrong=%u safe_entries=%u safe_frames=%u mean_time_to_safe_ms=%u\n", gate_lo, gate_hi, flagged_wrong, flagged_right, silent_wrong, safe_entries, safe_frames, safe_entries ? (unsigned)(tts_sum_ms / safe_entries) : 0u);
     if (trailing || end_gap_ms > 100) printf("TAIL lost_after_last=%u silence_before_stop_ms=%u\n", trailing, end_gap_ms);
 

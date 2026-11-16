@@ -24,15 +24,24 @@ failures at about the rate seen with no attacker at all (1 in 30). Raw data:
 
 ## What is not explained
 
-**The first run was materially worse, and I do not know why.** Ten runs produced no parsable output, and beyond those there
-were 24 unexpected failures against 3 in the re-run. The unparsed runs are counted as failures here, as they should be.
+**The first run was materially worse.** Ten runs produced no parsable output, and beyond those there were 24 unexpected failures against 3 in the
+re-run. The unparsed runs are counted as failures here, as they should be.
 
-- The symptom did not reproduce in 114 further runs under `fortress` before the clean re-run, nor in the 260-run re-run.
-- **Hypothesis, not tested yet:** the first run overlapped with other work on the same Mac (builds, test suites and other tools
-  running at the same time), and QEMU's software emulation is sensitive to host load. A test that saturates the host's cores
-  during a `fortress` run would show whether that reproduces it. It is queued.
-- Until that test is done, this page's claim is limited to: **one clean 260-run replication of `fortress` met all 26
-  expectations in QEMU; an earlier run under unknown conditions did not, and its cause is unexplained.**
+- **Host load explains most of the extra failures (tested).** [`tools/host_contention_test.py`](../tools/host_contention_test.py) ran the same
+  `fortress` scenario 20 times with the Mac idle and 20 times with one busy-loop process per core (11) running on the Mac
+  ([`results/host-contention.json`](results/host-contention.json)):
+
+  | | Runs | Failed | No parsable output |
+  |---|---|---|---|
+  | Mac idle | 20 | 1 | 0 |
+  | Mac saturated (11 busy loops) | 20 | **9** | 0 |
+
+  QEMU's software emulation is sensitive to host load, and the first run overlapped with other work on the same Mac. That fits the extra
+  failures. **Do not run other work on the Mac during a measurement**; the harness now records the host's load average and warns when it is high.
+- **The silent runs are still unexplained.** They did not reappear under saturation (0 of 20), in 114 earlier runs, or in the clean 260-run re-run, so
+  host load at this level does not reproduce them. They may need heavier or different contention. Until they are explained, this page's claim is
+  limited to: **one clean 260-run replication of `fortress` met all 26 expectations in QEMU; an earlier run under heavy host load did not, and
+  10 of its runs went silent for a reason we have not found.**
 
 The harness now keeps the raw end of the output of any unparsed run, so a recurrence can be diagnosed.
 

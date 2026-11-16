@@ -52,10 +52,20 @@ This is a real defence only under its assumptions:
 Files: `pipeline/attacker.c` (`squat`), `pipeline/supervisor.c` (`-o`, `-K`), the `NAME_DEFENCE=1`
 variable in `image/pipeline.sh`, scenarios in `siege.json`, raw runs in `results/squat-*.json`.
 
-## An assumption we have not tested
+## A check of the camera's send timeout (tested)
 
-The squatter in these runs accepts the camera's frames and never replies. We assumed the camera's send timeout
-(`TimerTimeout`) releases it after a few milliseconds. A reviewer pointed out that `name_attach` may create its channel with
-the unblock flag set, in which case a client already waiting for a reply is released by a pulse that our servers ignore,
-and the squatter would hold the camera blocked for the whole squat. We have not checked this on QNX. The pass and fail
-outcomes of the squat rows should not change, but the number of dropped frames could.
+The squatter in these runs accepts the camera's frames and never replies. We had assumed the camera's send timeout (`TimerTimeout`) released it
+after a few milliseconds. Two reviewers pointed out that `name_attach` may create its channel with the unblock flag, in which case a client
+already waiting for a reply is released by a pulse that our servers ignore. We tested it ([`tools/verify_claims.py`](../tools/verify_claims.py),
+[`results/verified-claims.json`](results/verified-claims.json), 3 runs):
+
+| | Camera (50 Hz, 6 s run) | Squatter |
+|---|---|---|
+| Frames produced / sent / dropped | 300 / 99 / 201 in each of 3 runs | received **1** message in each run and never replied |
+
+If the timeout fired, the squatter would have received a message for every frame the camera sent during the squat. It received one. The
+camera then dropped about 200 frames, roughly the number due in the four seconds that followed, which is what it does when it is released at
+the end and catches up on a schedule whose frames all fail. So **the reply timeout did not fire: the squatter held the camera blocked for
+the whole squat**, as the reviewers expected, and not for 5 ms as `attacker.c` and the earlier text assumed. The pass and fail outcomes
+of the squat rows are unaffected (the pipeline is broken either way), but any statement about how many frames were "dropped" during a squat describes
+the catch-up, not a series of timeouts.

@@ -86,6 +86,10 @@ try:
             since_boot = 0
             print(f"(booted a fresh guest after {args.reboot_every} scenarios)", flush=True)
         since_boot += 1
+        load1 = os.getloadavg()[0] if hasattr(os, "getloadavg") else 0.0
+        cores = os.cpu_count() or 1
+        if not args.ssh and load1 > 0.7 * cores:
+            print(f"WARNING: this machine's load average is {load1:.1f} on {cores} cores; QEMU timing is sensitive to host load, so results may be noisy (docs/fortress.md)", flush=True)
         res = []
         unparsed = []                # runs with no FINAL line: keep the end of their output so the cause can be found
         for run_i in range(runs):
@@ -112,7 +116,7 @@ try:
                             outage_ms=int(og.group(1)) if og else None))
         ok = [r for r in res if r]
         results.append(dict(target=args.target_label or (("hardware:" + args.ssh) if args.ssh else "emulator"), profile=args.profile, scenario=sc["label"], atk=sc.get("attacker", ""),
-                            atk_prio=sc.get("prio", 10), extra=sc.get("env", {}), runs=res, **({"unparsed": unparsed} if unparsed else {})))
+                            atk_prio=sc.get("prio", 10), extra=sc.get("env", {}), host_load1=round(load1, 2), runs=res, **({"unparsed": unparsed} if unparsed else {})))
         print(f"{sc['label']:30} fail {sum(r['fail'] for r in ok) + len(unparsed)}/{len(res)}  "
               f"worst_max_ms={max((r['max'] for r in ok), default=0)/1000:.1f}  "
               f"median_p50_ms={statistics.median([r['p50'] for r in ok])/1000 if ok else 0:.1f}  "

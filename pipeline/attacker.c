@@ -395,7 +395,7 @@ static int mode_squat(void)
         uint64_t to = 50000000ULL;
         TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE, NULL, &to, NULL);
         int rcvid = MsgReceive(att->chid, &m, sizeof m, NULL);
-        if (rcvid > 0) squat_msgs++;          /* received, never replied: the sender stays blocked until it times out */
+        if (rcvid > 0) squat_msgs++;          /* received, never replied: the sender stays blocked; its reply timeout does not release it (docs/name-squatting.md) */
     }
     printf("ATK mode=squat attempts=%u won=%u won_after_ms=%u messages_swallowed=%u\n", squat_attempts, squat_won,
            won_at ? (unsigned)((won_at - first_try) / 1000000ULL) : 0, squat_msgs);
