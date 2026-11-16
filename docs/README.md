@@ -14,11 +14,13 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 | [`adas-isolation.md`](adas-isolation.md) | The same pipeline configured as a 30 Hz front-camera driver-assistance stack sharing a machine with lower-criticality software, and how the findings map to freedom-from-interference vocabulary |
 | [`security-policy.md`](security-policy.md) | QNX security policies (connect denial, priority ceiling, name-attach denial) against the scheduling profiles, with the predictions made before the runs |
 | [`mechanism-control.md`](mechanism-control.md) | The control experiment that removes the priority boost, with its validity check, and what it does and does not show |
+| [`forged-messages.md`](forged-messages.md) | Malformed and forged messages: what the pipeline checks, what it does not, and the test results |
+| [`real-images.md`](real-images.md) | The detector on real photographs instead of synthetic noise: where it is right and where it breaks |
 | [`fortress.md`](fortress.md) | One configuration with every defence at once against all 26 scenarios: a clean replication, an earlier worse run, and the open question about why |
 | [`trace-marks.md`](trace-marks.md) | The controller's own events written into the QNX kernel trace with `TraceEvent`, and who held the CPU before each stall |
 | [`testing-your-program.md`](testing-your-program.md) | How to attack your own real-time program with Siege: the config, the output it must print, and two worked examples |
 | [`docker.md`](docker.md) | The tools container, the experimental builder image, what the CI workflow checks, and why there is no Kubernetes |
-| [`code-review.md`](code-review.md) | An independent read of the C programs: what was found, what was fixed, what was left and why, and what it means for the published numbers |
+| [`code-review.md`](code-review.md) | A read of the C programs by a separate AI reviewer: what was found, what was fixed, what was left and why, and what it means for the published numbers |
 | [`integrator-checklist.md`](integrator-checklist.md) | Ten questions to ask when mixing software of different importance on one QNX machine, each tied to a Siege scenario and what we measured |
 | [`for-teams.md`](for-teams.md) | How a team integrating mixed-criticality software on QNX would use Siege: the loop, which mechanism for which symptom, what to hand a reviewer, and where it stops |
 | [`first-run-test.md`](first-run-test.md) | A ten-minute checklist for a first-time user, and what to send back |
@@ -49,4 +51,4 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 * [`results/`](results/): every measured run as JSON
 * [`architecture.svg`](architecture.svg), [`live-dashboard.gif`](live-dashboard.gif) (a real recorded run)
 * [`../examples/`](../examples/): a second program (`ticker`), the trained-network
-  validation (`cnn`), and a CI example
+  validation (`cnn`), a CI example, and the configs and raw results behind the security-policy, `fortress`, control, forged-message, sender-check and x86-64 runs

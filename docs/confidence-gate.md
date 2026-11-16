@@ -13,7 +13,7 @@ held-out real-photo crops (`tools/eval_confidence.py`, raw data in
 | | Result |
 |---|---|
 | Band, from 3,000 synthetic frames | 37.58 to 41.53 |
-| Offline, 7,000 photo crops (two photos, object 5x5 at 200) | flags 486 of 554 wrong answers and 0 of 6,446 right ones; accuracy of accepted answers 92.1% to 99.0% |
+| Offline, 7,000 photo crops (two photos, object 5x5 at 200) | flags 486 of 554 wrong answers and 0 of 6,446 right ones; accuracy 92.1% before the gate and 99.0% among the answers it accepts |
 | On the QNX image (the controller's `GATE` line, hard photo scene) | all 78 wrong answers flagged in each of 6 runs; 0 right ones flagged; 0 wrong answers passed (the input is deterministic, so the six runs are one sample repeated, not six independent results) ([`results/gate-on-qnx.json`](results/gate-on-qnx.json)) |
 
 So **for the object it was calibrated on**, the gate is a strong detector of "this answer should not be trusted".
@@ -25,7 +25,7 @@ The gate is narrow ([`results/confidence-robustness.json`](results/confidence-ro
 - Change the object's brightness (150, 175, 225 or 250 instead of 200), or its size to 3x3, and the gate flags **every**
   correct answer too, because their scores fall outside the band. At the calibrated object (200, 5x5 or 7x7) it keeps all
   of them.
-- Even at the calibrated object, a few wrong answers get through on the brightest backgrounds (2 to 7 per 300 crops).
+- Even at the calibrated object, a few wrong answers get through on the brightest backgrounds (5 to 7 per 300 crops at 200 with a 5x5 or 7x7 object, on the brightest backgrounds).
 - It was tested on two photographs and one object type.
 
 So it is a **calibration-consistency check**: it tells you the detector is producing what it produced when it was
@@ -54,5 +54,5 @@ none among the last 8 leaves it), printed as `SAFE enter` / `SAFE clear` lines a
 | hard scene (cap 255) | 624 of 3200 | 624 | 0 | 0 | 104 (in 8 of 8 runs) | [179, 183] |
 
 The inputs are deterministic, so the eight runs are not independent samples. The time to safe is set mostly by the window rule (3 unsure of the last 8) and the frame period, not by the detector. **A limit that matters:** it is evaluated only when a detection arrives, so a
-detector that goes silent can never trigger it. The silent case is the one a safety function most needs to catch, and it is
-covered only by the controller's separate stall and abandon logic, not by this gate.
+detector that goes silent can never trigger it. A `SAFE_SILENT=1` option was written to cover that case (enter the safe state after 100 ms without a
+detection); **it is implemented but not yet measured**, so nothing here depends on it.

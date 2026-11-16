@@ -4,9 +4,9 @@ Stress-testing for real-time isolation on QNX 8.0.
 
 **Try it now, with nothing installed:** `./siege show` prints every measured result in your terminal.
 
-**In one paragraph:** a neighbour process that was given priority 30 spends only about 0.4% of the CPU itself, but its requests make the
-shared detector spend a whole CPU on its behalf, and that broke a synthetic stand-in for a camera, detector and controller pipeline on QNX 8.0 in 15 of 15 runs, because the detector serves
-higher-priority senders first. That is how QNX is designed to behave; Siege measures it, and shows which common
+**In one paragraph:** a neighbour process that was given priority 30 spent only about 0.4% of the CPU itself (in a one-second kernel trace), but its requests make the
+shared detector spend a whole CPU on its behalf, and that broke a synthetic stand-in for a camera, detector and controller pipeline on QNX 8.0 in 15 of 15 runs. Removing the server's priority boost
+did not remove the failure (30 of 30); whether priority-ordered queuing or plain serial service is the cause is not yet separated. That is how QNX is designed to behave; Siege measures it, and shows which common
 hardening settings do not help and which do. All results are from QEMU emulation, and there has been no
 real-hardware run yet.
 
@@ -69,7 +69,7 @@ requests; **failed run** means the controller saw too many missed frames or a lo
 
 ## The finding
 
-**An attacker that spends 0.4% of the CPU itself, but makes the shared detector burn a whole CPU for it, broke the pipeline in 15 of 15 runs.**
+**An attacker that spent about 0.4% of the CPU itself (in a one-second kernel trace), but made the shared detector burn a whole CPU for it, broke the pipeline in 15 of 15 runs.**
 
 A neighbour that has been given priority 30 (the experimenter's choice) sends the shared detector expensive
 requests. The detector is a single-threaded server: QNX delivers messages to a server highest sender priority
@@ -178,7 +178,7 @@ needs no editing.
 ## What Siege found
 
 <!-- results:start -->
-Every scenario ran against every hardening profile (15 runs each;
+Every scenario ran against every hardening profile (15 runs each, 10 for the name-squat rows;
 5-second runs, 20 ms deadline). Failed runs out of total,
 95% intervals in the report:
 
@@ -216,16 +216,18 @@ Every scenario ran against every hardening profile (15 runs each;
   with default attributes behaved like one. Raising the pipeline's priority does not help.
 * **A killed detector is never replaced without a supervisor.** With one it
   was serving again in about 3 ms (median).
-* **Memory, descriptor and crash-loop attacks and a plain message flood did
-  not break it** at the default priority (0 of 15 runs failed for descriptors and
-  crash loops; memory failed 1 of 15; "not observed" is not "cannot happen").
+* **Descriptor and crash-loop attacks, a memory hog and a plain message flood
+  did not break it** at the default priority (0 of 15 runs failed for descriptors and
+  crash loops; the memory hog failed 1 of 15; "not observed" is not "cannot happen"). **Memory-bandwidth and kernel-call storms did:**
+  `membw` at priority 10 and 20 and `kcall` at priority 20 failed 15 of 15 with no hardening, and every scheduling profile fixed them
+  ([`docs/more-attackers.md`](docs/more-attackers.md)).
 
 ![All scenarios against all profiles](docs/report-heatmap.svg)
 
 **It is not only Siege's own detector.** A program whose latency goes through
 QNX's own `pipe` manager ([`examples/pipeprobe`](examples/pipeprobe/), 5 ms
-deadline, 5 runs each) shows the same queue-priority pattern in a real system
-service. Failed runs out of total:
+deadline, 5 runs each) also failed when pipe traffic ran at a higher priority, and passed when its own priority was raised. The traffic
+generator is CPU-bound, and only the `none` and `prio` profiles were run, so we did not separate queue order from plain CPU contention there. Failed runs out of total:
 
 | Attack on a program that uses QNX's `pipe` manager | Probe at priority 10 | Probe at priority 40 |
 |---|---|---|
@@ -342,7 +344,7 @@ frame_src --MsgSend--> detector --MsgSend--> controller
   from `calibrate.py`), frames that never arrive, and a silence longer than
   the recovery budget all count as failures.
 
-`attacker` runs one of thirteen attacks against the live pipeline:
+`attacker` runs one of fourteen attacks against the live pipeline:
 
 | Mode | Behaviour |
 |---|---|
@@ -358,10 +360,10 @@ frame_src --MsgSend--> detector --MsgSend--> controller
 | `membw` | Streams through a 32 MB buffer per thread, far larger than the caches |
 | `timerstorm` | Threads that wake every 100 microseconds and sleep again (a user-space stand-in for a noisy interrupt source) |
 | `squat` | Registers the detector's own service name and never answers, to see what QNX does with a second claimant and who wins the race after a restart |
-| `forge` | Sends malformed or forged messages to the pipeline (`FORGE=short`: too-short messages; `FORGE=seq`: a frame with a huge sequence number) to test the length checks and show that nothing authenticates the sender ([`docs/forged-messages.md`](docs/forged-messages.md)) |
+| `forge` | Sends malformed or forged messages to the pipeline (`FORGE=short`: too-short messages; `FORGE=seq`: a frame with a huge sequence number) to test the length checks and show that the pipeline, as written, does not check who sent a message ([`docs/forged-messages.md`](docs/forged-messages.md)) |
 | `kcall` | Threads that only yield and read the clock, entering the kernel as fast as they can |
 
-The last three are covered in [`docs/more-attackers.md`](docs/more-attackers.md).
+The memory-bandwidth, timer-storm and kernel-call attackers are covered in [`docs/more-attackers.md`](docs/more-attackers.md).
 
 Two more processes support the pipeline:
 
@@ -431,7 +433,8 @@ the first seconds of latency. Scored on 500 fresh runs on QNX it **did not beat 
 * Native IPC: `name_attach`, `name_open`, `MsgSend`, `MsgReceive`,
   `MsgReply`, `MsgError` (`pipeline/*.c`)
 * Bounded blocking calls: `TimerTimeout` on send, reply and receive
-  (`pipeline/common.h`, `pipeline/controller.c`)
+  (`pipeline/common.h`, `pipeline/controller.c`). Against a server whose channel was made by `name_attach`, the *reply* timeout did not
+  release a blocked client in our test ([`docs/name-squatting.md`](docs/name-squatting.md))
 * Kernel tracing: `tracelogger` and `traceprinter` on the instrumented kernel, plus the controller's own
   `TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT)` events that mark each stall in the trace
   (`scripts/trace_capture.py`, `pipeline/controller.c`, [`docs/trace-marks.md`](docs/trace-marks.md))
@@ -502,8 +505,8 @@ the first seconds of latency. Scored on 500 fresh runs on QNX it **did not beat 
   section above is how to change that.
 * **No adaptive partitioning.** It is not part of the free SDP. The `budget`
   profile uses `SCHED_SPORADIC` per-thread CPU budgets instead.
-* **Run counts.** Most scenarios ran 5 times per profile and the headline
-  and equal-priority scenarios 15 times. The report shows 95% Wilson intervals.
+* **Run counts.** The main matrix ran every scenario 15 times per profile (10 for the name-squat rows); the security-policy,
+  `fortress`, control and forged-message runs use 10 or more; the ADAS and pipe-manager examples use 5. The report shows 95% Wilson intervals.
 * **Programs under test** must be added to the image with `image/local.build`. They
   either print the `FINAL` and `RESULT` lines described above, or are run through
   `siegewrap`, which can only observe scheduling and liveness.

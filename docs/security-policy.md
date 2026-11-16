@@ -60,9 +60,10 @@ What this shows, in order of how much it matters:
    registration stops the squat and nothing else. Combined, they cover all of those.
 2. **No policy fixes the plain mutex.** A lock held by a low-priority process is not
    something a permission can express. It fails everywhere, as predicted.
-3. **A ceiling of 10 does not work.** An attacker allowed up to the pipeline's own
-   priority is at equal priority, which already breaks the pipeline (see the CPU hog at the
-   same priority in the main results). The ceiling has to be strictly below
+3. **A ceiling of 10 would not work.** An attacker allowed up to the pipeline's own
+   priority is at equal priority, which already broke the pipeline in 9 of 15 runs with no policy at all (the CPU hog at the
+   same priority in the main results; the sets of 15 give 8, 9 and 11). In an early single-run prototype a ceiling of 10 also failed, but that run was not saved,
+   so this is inferred rather than measured. The ceiling has to be strictly below
    the pipeline: 9. This is a configuration mistake the measurement caught, and it is
    exactly the kind a reader copying a policy could make.
 4. **The policy can break the defender's own defence.** The first run of the owner-check
@@ -96,7 +97,8 @@ but we kept them in `secpol-least` to be safe.
 all (`bare`, an extra control variant) also passed the supervised-kill run 6 of 6. That means this pipeline, on the paths we ran, does not
 use any ability the policy gates. It cannot tell us the probes can detect a missing ability, so a **positive control** was run separately:
 asking for priority 100 (above the unprivileged limit) works in a process of the open-policy type and is refused with
-"Operation not permitted" in a process of the zero-ability detector type. So the type really is enforced, and the pipeline simply did not
+"Operation not permitted" in a process of the zero-ability detector type (run by hand, so no output file was saved;
+[`tools/positive_control.py`](../tools/positive_control.py) repeats it and saves it). So the type really is enforced, and the pipeline simply did not
 need what it lacks. The policy statements it does need are the channel rules and `allow_attach`.
 
 **Removing `priority` does not cap priority; granting it with a range does.** Under the zero-ability types the supervisor still ran at
@@ -122,7 +124,16 @@ Taking the detector's abilities from 63 to 0 changed nothing we can see beyond t
 run-to-run noise. `least` shows 2 of 10 on the AI neighbour, the largest scatter in these
 cells; we did not investigate whether it is noise or a real effect of the five kept abilities.
 
-**Limits.** Only the detector's type was reduced; the camera, controller and shell are
+### The camera and controller too (`secpol-lockdown`)
+
+In `secpol-lockdown` the camera and controller also run in their own zero-ability types
+([`results/`](../examples/secpol/results/secpol-lockdown.json), 10 runs per cell, all three restrictions on). Failed runs out of 10:
+baseline 1, `flood @20` 1, `workflood @30` 2, AI neighbour 1, supervised kill 1, memory bandwidth @10 1, name squat with the detector alive 1, and the plain mutex 10; every
+other scenario 0. By the strict rule used on this page ("pass" means zero failures in 10) that matches only 4 of its 9 pre-written predictions; by the
+CI gate's 20% rule it matches all of them. A single failure in ten is the no-attacker noise level (1 in 30), so this says the lockdown
+types did not visibly change the outcomes, not that they are perfect. These runs are not part of the 55-of-63 count.
+
+**Limits.** In the earlier measurements above, only the detector's type was reduced; the camera, controller and shell are
 still `default` with every ability. "Not needed" means not needed by the paths we
 exercised (start, name, serve, restart, be killed): it says nothing about code paths we
 didn't run, or other QNX versions. Removing one ability at a time can miss two that are
@@ -190,8 +201,8 @@ claim these cells are perfect, and we do not.
   where the untrusted software is started with a restricted type. It does not model an
   exploit in a running process, and Siege does not use secure boot or the policy
   generation tools.
-* **The camera, controller and shell keep every ability.** The detector's type was
-  measured down to almost nothing (above); the rest of the pipeline was not.
+* **The shell and harness keep every ability.** The detector, camera and controller were measured down to zero-ability types
+  (`secpol-lockdown`, above); the shell and harness types that start them were not.
 * **A policy cannot stop an authorised client misbehaving.** If a neighbour is allowed to
   talk to a shared service and runs at the pipeline's priority, no permission is
   violated and the pipeline still suffers. That is the case the scheduling profiles

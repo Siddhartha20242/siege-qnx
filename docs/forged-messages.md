@@ -29,8 +29,7 @@ not implement that. The other QNX answer is a security policy that decides **who
 
 All four predictions held: the length checks absorbed the short messages (one failed run in ten is the noise level seen with no attacker),
 one forged sequence number broke the unprotected pipeline every time, and both policy profiles stopped it because the attacker could not
-connect. The forged sequence number is an attack the pipeline cannot defend against by itself as written; a sender-identity check
-(see above) is not implemented. Raw data: [`examples/forge/results/`](../examples/forge/results/).
+connect. The forged sequence number is an attack the pipeline cannot defend against by itself as written; a sender-identity check (`DET_BIND_SENDER=1`, a first-sender rule in the detector using the pid QNX supplies) is **implemented but not yet measured**; its predictions are in [`examples/sender/siege.json`](../examples/sender/siege.json). Raw data: [`examples/forge/results/`](../examples/forge/results/).
 
 A forged stop message (which ends the run early and can make a truncated run look like a pass) is a known weakness and is
 not part of this matrix.

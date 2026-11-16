@@ -52,7 +52,7 @@ accuracy = share of all 54 cells classified correctly (5th to 95th percentile in
 | 18 of 54 | 86% (80%-91%) | 90% (85%-94%) |
 | 24 of 54 | 87% (81%-91%) | 92% (89%-96%) |
 
-The learner is better at every budget, by about 3 to 5 points on average, and its
+The learner is better at every budget, by about 2 to 5 points on average, and its
 poor runs are much less poor (24 cells: worst 5% reach 89% against 81%). That is
 a modest gain, not a breakthrough. It is a small, honest speed-up on one two-dial
 attack, and the replay only simulates choices from a table that was itself

@@ -36,10 +36,10 @@ Of the scheduling settings, only raising the pipeline's priority fixed it (a sec
 attacker the connection also did). Giving the pipeline its own CPU
 and demoting the attacker after a CPU budget did not, because the bottleneck is the shared
 server's queue, not CPU time.
-The same pattern appears in an unmodified QNX system service: a program whose
-latency goes through the `pipe` manager failed 5 of 5 runs when another process
+A program whose latency goes through QNX's own `pipe` manager also failed 5 of 5 runs when another process
 pushed pipe traffic at a higher priority, and passed once its own priority was
-raised.
+raised. The traffic generator is CPU-bound and only the `none` and `prio` profiles were run, so this does not separate queue order from plain
+CPU contention.
 This is a documented design property of QNX message passing. It is what makes
 priority reasoning across processes possible, and also what Siege tests for:
 the property is only safe if every client of a shared service is trusted to
@@ -60,7 +60,7 @@ did, as it did on Pathfinder.
 
 **3. Faults stay inside their process.**
 At the default priority the pipeline kept its deadlines against a process
-holding 300 MB and touching it, a process exhausting its descriptors, channels
+holding 300 MB and touching it (a memory *bandwidth* streamer did break it: see `more-attackers.md`), a process exhausting its descriptors, channels
 and connections (997, 100 and 65,533 in our runs), and a process crashing and
 restarting about 1,800 times in seven seconds. None of those broke the
 pipeline. QNX runs services and drivers as ordinary user-space processes, so these

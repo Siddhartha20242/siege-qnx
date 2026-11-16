@@ -120,7 +120,7 @@ try:
         print(f"{sc['label']:30} fail {sum(r['fail'] for r in ok) + len(unparsed)}/{len(res)}  "
               f"worst_max_ms={max((r['max'] for r in ok), default=0)/1000:.1f}  "
               f"median_p50_ms={statistics.median([r['p50'] for r in ok])/1000 if ok else 0:.1f}  "
-              f"late_frames={sum(r['late'] for r in ok)}" + (f"  UNPARSED {len(unparsed)} (counted neither as pass nor fail; see 'unparsed' in the JSON)" if unparsed else ""), flush=True)
+              f"late_frames={sum(r['late'] for r in ok)}" + (f"  UNPARSED {len(unparsed)} (counted as failures; see 'unparsed' in the JSON for the raw output)" if unparsed else ""), flush=True)
 
 finally:
     c.__exit__(None, None, None)

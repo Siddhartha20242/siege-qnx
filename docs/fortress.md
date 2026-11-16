@@ -25,7 +25,7 @@ failures at about the rate seen with no attacker at all (1 in 30). Raw data:
 ## What is not explained
 
 **The first run was materially worse.** Ten runs produced no parsable output, and beyond those there were 24 unexpected failures against 3 in the
-re-run. The unparsed runs are counted as failures here, as they should be.
+re-run. The unparsed runs are counted as failures here (and in the harness's printed totals, since the latest change).
 
 - **Host load explains most of the extra failures (tested).** [`tools/host_contention_test.py`](../tools/host_contention_test.py) ran the same
   `fortress` scenario 20 times with the Mac idle and 20 times with one busy-loop process per core (11) running on the Mac

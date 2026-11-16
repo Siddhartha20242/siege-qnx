@@ -1,6 +1,6 @@
-# Independent code review of the C programs
+# Code review of the C programs by a separate AI reviewer
 
-A reviewer that had not seen our reasoning read every file in [`pipeline/`](../pipeline/)
+**The reviewer was an AI model (a separate Claude instance started with no knowledge of our reasoning), not a human.** It read every file in [`pipeline/`](../pipeline/)
 and was asked for defects with concrete failure scenarios, not style. It could not run
 QNX, so every finding below is from reading the code; the ones marked "unverified on
 QNX" depend on how the QNX libraries behave and we have not tested them. This page
@@ -28,7 +28,7 @@ number means, or because they need QNX to settle.
 
 | # | Finding | Why it stays | Effect on our claims |
 |---|---|---|---|
-| 1 | Frames dropped inside a silence of 100 to 500 ms count as an "outage", which the PASS/FAIL verdict only judges by the length of the longest gap | Changing the verdict would change every published row | We checked all 4,441 recorded runs: only **2** passed while containing an outage (a 104 ms gap each, `workflood` at priority 30 under `prio`). The rows are not affected in any visible way, but a pattern of repeated 100-500 ms silences would be under-reported |
+| 1 | Frames dropped inside a silence of 100 to 500 ms count as an "outage", which the PASS/FAIL verdict only judges by the length of the longest gap | Changing the verdict would change every published row | We checked the 6,511 parsed runs saved at the time of writing: only **3** passed while containing an outage (a 104 ms gap each, `workflood` at priority 30 under `prio`). The rows are not affected in any visible way, but a pattern of repeated 100-500 ms silences would be under-reported |
 | 2 | After a long silence the per-second summaries are mislabelled or duplicated | Only the printed windows and the monitor's features, not the totals | The learned monitor's inputs can be wrong after a silence. Its negative result stands, but it was not tested against this |
 | 3 | Frames dropped after the last delivered frame, and the final silence, are not counted | The controller is not told how many frames were sent; fixing it means a protocol change | Possible under-count of loss at the end of a run. Attackers run 1 s longer than the camera, so it is realistic |
 | 4 | Frames lost before the first frame count as `lost`, while the same loss mid-run counts as an outage | Same as 1 | Affects only runs with `ATK_DELAY=0`; the published runs use 1 s |

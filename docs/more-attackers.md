@@ -5,7 +5,9 @@ A memory-bandwidth streamer (`membw`), a swarm of 100-microsecond timers
 QEMU. Raw runs: `results/new-*.json` (5 runs each) and `results/deep2-*.json` (15
 runs each, the table below). `timerstorm` was run 5 times per profile only.
 
-Failed runs out of 15 (95% Wilson interval for the failure rate in brackets):
+Failed runs out of 15 (95% Wilson interval for the failure rate in brackets). These come from the earlier `deep2`/`deep3` sets; the main matrix
+([`report.md`](report.md), `./siege show`) re-ran every scenario and its numbers differ slightly (for example `membw` at priority 20 under `budget` is 1/15 here and 0/15 there,
+and the equal-priority CPU hog is 8/15, 9/15 and 11/15 across three sets of 15). Differences of that size are noise.
 
 | Attacker | No hardening | `prio` | `isolate` | `budget` |
 |---|---|---|---|---|

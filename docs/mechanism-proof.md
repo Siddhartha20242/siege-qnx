@@ -21,3 +21,5 @@ The camera (`frame_src`) only ever sends and never serves a request, so it is no
 
 Sampling is coarse: `pidin` reads a snapshot, so the share of samples at priority 30 is an estimate of the share of time the
 detector spends boosted, not a bound on it.
+
+**Raw samples were not saved.** The counts on this page (for example 36 of 44 samples at priority 30) come from a run of `scripts/mechanism_proof.py` whose output was recorded in this document only; rerun the script to regenerate them.
