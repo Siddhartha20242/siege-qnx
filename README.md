@@ -2,7 +2,9 @@
 
 Stress-testing for real-time isolation on QNX 8.0.
 
-**Try it now, with nothing installed:** `./siege show` prints every measured result in your terminal.
+**In one sentence:** Siege attacks a QNX real-time pipeline with misbehaving neighbour processes and measures which defence actually protects it. For example, giving the pipeline its own CPU did not stop a priority-30 neighbour (15 of 15 runs failed), while raising the pipeline's priority did (1 of 15).
+
+**Try it in 10 seconds, with nothing installed:** `./siege show` prints every measured result in your terminal.
 
 **In one paragraph:** a neighbour process that was given priority 30 spent only about 0.4% of the CPU itself (in a one-second kernel trace), but its requests make the
 shared detector spend a whole CPU on its behalf, and that broke a synthetic stand-in for a camera, detector and controller pipeline on QNX 8.0 in 15 of 15 runs. Removing the server's priority boost
