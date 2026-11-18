@@ -15,7 +15,7 @@ real-hardware run yet.
 | | **15/15** | 1/15 | **15/15** | **15/15** | 0/10 |
 
 A real-time pipeline is only as safe as its worst neighbour. Siege runs a
-camera-to-steering pipeline on QNX, attacks it with misbehaving processes
+camera, detector and controller pipeline (a synthetic stand-in) on QNX, attacks it with misbehaving processes
 (a CPU hog, an inference-style compute neighbour, a message flood, a lock held
 by a low-priority process, memory and descriptor exhaustion, a crash loop), measures every frame against its
 deadline, and shows which QNX mechanisms restore the deadlines. The same
@@ -34,7 +34,7 @@ tools in an Ubuntu VM. **There has been no run on real hardware yet.** Also buil
 
 ![The live dashboard recording a real run: the same workflood attack under three hardening profiles, overlaid](docs/live-dashboard.gif)
 
-*What to watch: the same attack, three hardening profiles. Red means missed deadlines; only one profile stays green.*
+*What to watch: the same attack under three hardening profiles. Red means missed deadlines. Of these three only the priority profile stays green; a security policy that denies the connection also fixes it (table above).*
 
 ![How Siege fits together](docs/architecture.svg)
 
