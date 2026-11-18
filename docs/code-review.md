@@ -1,6 +1,6 @@
 # Code review of the C programs by a separate AI reviewer
 
-**The reviewer was an AI model (a separate Claude instance started with no knowledge of our reasoning), not a human.** It read every file in [`pipeline/`](../pipeline/)
+**The reviewer was an AI model (a separate AI model session started with no knowledge of our reasoning), not a human.** It read every file in [`pipeline/`](../pipeline/)
 and was asked for defects with concrete failure scenarios, not style. It could not run
 QNX, so every finding below is from reading the code; the ones marked "unverified on
 QNX" depend on how the QNX libraries behave and we have not tested them. This page
