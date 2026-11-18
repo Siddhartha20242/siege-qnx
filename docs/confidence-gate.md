@@ -55,4 +55,4 @@ none among the last 8 leaves it), printed as `SAFE enter` / `SAFE clear` lines a
 
 The inputs are deterministic, so the eight runs are not independent samples. The time to safe is set mostly by the window rule (3 unsure of the last 8) and the frame period, not by the detector. **A limit that matters:** it is evaluated only when a detection arrives, so a
 detector that goes silent can never trigger it. A `SAFE_SILENT=1` option was written to cover that case (enter the safe state after 100 ms without a
-detection); **it is implemented but not yet measured**, so nothing here depends on it.
+detection); it was then measured on QNX (8 runs per case, QEMU, predictions written first; [`docs/results/safe-silent.json`](results/safe-silent.json)): with no fault no run entered the safe state (0 of 8); with the detector killed and restarted by a supervisor, none did (0 of 8); with the detector killed and nothing to restart it, all 8 did, 111 to 114 ms after the last detection. This matches the prediction. The state is still advisory, and the check only covers the detector going silent, not wrong answers.

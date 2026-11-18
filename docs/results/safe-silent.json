@@ -1,0 +1,152 @@
+{
+ "no fault": [
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  }
+ ],
+ "detector killed, supervised restart": [
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  },
+  {
+   "parsed": true,
+   "entries": 0,
+   "first_enter_ms": null,
+   "verdict_pass": true
+  }
+ ],
+ "detector killed, no supervisor": [
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 113,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 114,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 111,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 113,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 112,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 111,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 112,
+   "verdict_pass": false
+  },
+  {
+   "parsed": true,
+   "entries": 1,
+   "first_enter_ms": 113,
+   "verdict_pass": false
+  }
+ ]
+}
