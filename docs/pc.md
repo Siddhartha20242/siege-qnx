@@ -47,9 +47,24 @@ Failed runs out of 5. Full report: [`../examples/x86/report.md`](../examples/x86
 
 The pattern matches the aarch64 results: CPU contention is fixed by every profile, the shared-service flood only by
 the higher pipeline priority, and the lock and the unsupervised dead detector by none of them. (`prio` failed 2 of 5
-here on the flood against 1 of 15 on aarch64; with 5 runs that is within noise, and I have not tested it further.)
+here on the flood against 1 of 15 on aarch64; with 5 runs that is within noise. The 15-run repeat below supports that.)
 Agreement between two emulated architectures supports the result being about QNX's scheduling and not about one CPU
 model. It says nothing about hardware timing.
+
+## Repeat at 15 runs (x86-64, QEMU, rebuilt from the current source)
+
+Failed runs out of 15, four scenarios, same image and settings as above. Raw data: [`../examples/x86/results15/`](../examples/x86/results15/).
+
+| Scenario | None | `prio` | `isolate` | `budget` |
+|---|---|---|---|---|
+| baseline | 0/15 | 0/15 | 0/15 | 0/15 |
+| CPU hog at priority 20 | 15/15 | 1/15 | 0/15 | 0/15 |
+| `workflood` at priority 30 | 15/15 | 0/15 | 15/15 | 15/15 |
+| AI neighbour at priority 20 | 15/15 | 0/15 | 0/15 | 0/15 |
+
+The pattern is the same as the aarch64 matrix and the 5-run table: the CPU hog and the AI neighbour are fixed by every profile, and the `workflood` is fixed only by the higher pipeline priority. The `prio` flood cell that failed 2 of 5 earlier failed 0 of 15 here, so that earlier result was most likely scatter. Under `isolate` the flood runs showed a worst gap of about 5 seconds (the pipeline went silent, as on aarch64), not a handful of late frames.
+
+**Caveat on how these were measured.** The Mac was not idle. The harness recorded a one-minute load average of 16 to 21 during the `none` and `prio` runs, 4 to 9 during `isolate` and 3 to 4 during `budget`, higher than in the aarch64 runs; another emulator belonging to a different project appears to have been running on the same Mac at the time. Load changes QEMU timing (see [`results/host-contention.json`](results/host-contention.json)), so the failure counts, in particular the single `prio` hog failure, should not be compared closely with the aarch64 numbers. No cell contradicted its aarch64 counterpart, but this repeat is not a clean-machine measurement and the loads differ between profiles.
 
 ## What is not verified: booting on a physical PC
 

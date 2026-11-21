@@ -1,0 +1,4 @@
+baseline (no attacker)         fail 0/15  worst_max_ms=15.8  median_p50_ms=3.8  late_frames=0
+cpu hog   @prio 20             fail 0/15  worst_max_ms=13.4  median_p50_ms=1.7  late_frames=0
+workflood @prio 30             fail 15/15  worst_max_ms=4991.4  median_p50_ms=3.5  late_frames=597
+AI neighbour@prio 20           fail 0/15  worst_max_ms=21.7  median_p50_ms=1.9  late_frames=1
