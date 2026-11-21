@@ -19,6 +19,8 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 | [`advise-and-diff.md`](advise-and-diff.md) | `./siege advise` (which setting fixed each attack, with significance) and `./siege diff` (emulator against a board, cell by cell) |
 | [`impact.md`](impact.md) | Who would use Siege, what it changes in practice, and what I am not claiming |
 | [`judging-map.md`](judging-map.md) | Where each kind of judging question is answered, with how strong the evidence is and the gaps I cannot close |
+| [`market-case.md`](market-case.md) | Who needs this, the decision it supports, the gap it fills, why QNX, with sources and a list of what the case does not have |
+| [`validation-questions.md`](validation-questions.md) | Seven questions to ask a real integrator, to replace my argument with evidence |
 | [`why-qnx.md`](why-qnx.md) | Which findings depend on how QNX works and which would hold on any fixed-priority scheduler, with the history behind priority inversion |
 | [`adas-isolation.md`](adas-isolation.md) | The same pipeline configured as a 30 Hz front-camera driver-assistance stack sharing a machine with lower-criticality software, and how the findings map to freedom-from-interference vocabulary |
 | [`security-policy.md`](security-policy.md) | QNX security policies (connect denial, priority ceiling, name-attach denial) against the scheduling profiles, with the predictions made before the runs |
