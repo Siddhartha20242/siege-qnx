@@ -12,6 +12,8 @@ did not remove the failure (30 of 30); whether priority-ordered queuing or plain
 hardening settings do not help and which do. All results are from QEMU emulation, and there has been no
 real-hardware run yet.
 
+![Failed runs of a priority-30 message flood under five defences: 15/15 with none, 1/15 with higher pipeline priority, 15/15 with its own CPU, 15/15 with a CPU budget, 0/10 with a security policy](docs/headline.svg)
+
 | Failed runs, `workflood` at priority 30 | No hardening | Pipeline outranks neighbours | Own CPU | CPU budget | Security policy denies the connection |
 |---|---|---|---|---|---|
 | | **15/15** | 1/15 | **15/15** | **15/15** | 0/10 |

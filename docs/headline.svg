@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Failed runs of a priority-30 message flood under five defences">
+<style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#1f2933}.t{font-size:18px;font-weight:600}.s{font-size:12px;fill:#52606d}.n{font-size:20px;font-weight:700}.l{font-size:12px}</style>
+<rect width="760" height="330" fill="#fff"/>
+<text x="40" y="30" class="t">One small neighbour broke the pipeline. Only two defences stopped it.</text>
+<text x="40" y="50" class="s">Failed runs of a priority-30 message flood (about 0.4% CPU in a one-second trace). QNX 8.0 in QEMU, 20 ms deadline.</text>
+<rect x="40" y="75" width="120" height="170" fill="#f1f3f5" rx="4"/>
+<rect x="40" y="75" width="120" height="170" fill="#d6336c" rx="4"/>
+<text x="100.0" y="68" text-anchor="middle" class="n">15/15</text>
+<text x="100.0" y="268" text-anchor="middle" class="l">No hardening</text>
+<rect x="180" y="75" width="120" height="170" fill="#f1f3f5" rx="4"/>
+<rect x="180" y="234" width="120" height="11" fill="#2f9e44" rx="4"/>
+<text x="240.0" y="68" text-anchor="middle" class="n">1/15</text>
+<text x="240.0" y="268" text-anchor="middle" class="l">Pipeline priority</text>
+<text x="240.0" y="283" text-anchor="middle" class="l">above neighbours</text>
+<rect x="320" y="75" width="120" height="170" fill="#f1f3f5" rx="4"/>
+<rect x="320" y="75" width="120" height="170" fill="#d6336c" rx="4"/>
+<text x="380.0" y="68" text-anchor="middle" class="n">15/15</text>
+<text x="380.0" y="268" text-anchor="middle" class="l">Own CPU</text>
+<rect x="460" y="75" width="120" height="170" fill="#f1f3f5" rx="4"/>
+<rect x="460" y="75" width="120" height="170" fill="#d6336c" rx="4"/>
+<text x="520.0" y="68" text-anchor="middle" class="n">15/15</text>
+<text x="520.0" y="268" text-anchor="middle" class="l">CPU budget</text>
+<rect x="600" y="75" width="120" height="170" fill="#f1f3f5" rx="4"/>
+<rect x="600" y="245" width="120" height="2" fill="#2f9e44" rx="4"/>
+<text x="660.0" y="68" text-anchor="middle" class="n">0/10</text>
+<text x="660.0" y="268" text-anchor="middle" class="l">Security policy denies</text>
+<text x="660.0" y="283" text-anchor="middle" class="l">the connection</text>
+<text x="40" y="318" class="s">Red: most runs failed. Green: the defence worked. CPU isolation and CPU budgets fix CPU contention, not a shared server.</text></svg>
