@@ -370,3 +370,36 @@ class TraceMarkTests(unittest.TestCase):
         doc = read(os.path.join(ROOT, "docs", "trace-marks.md"))
         self.assertIn("USREVENT", doc)
         self.assertIn("SIEGE_TRACE=1", read(os.path.join(ROOT, "scripts", "trace_capture.py")))
+
+
+class AdviseDiffTests(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        def runs(f, n):
+            return [run(fail=i < f) for i in range(n)]
+        self.a = os.path.join(self.d, "a.json")
+        self.b = os.path.join(self.d, "b.json")
+        write_json(self.a, [entry("none", "x", "hog", 20, runs(15, 15)), entry("prio", "x", "hog", 20, runs(0, 15)),
+                            entry("budget", "x", "hog", 20, runs(14, 15))])
+        write_json(self.b, [entry("none", "x", "hog", 20, runs(15, 15)), entry("prio", "x", "hog", 20, runs(9, 15))])
+
+    def cli(self, *args):
+        return subprocess.run([PY, os.path.join(ROOT, "scripts", args[0])] + list(args[1:]), capture_output=True, text=True)
+
+    def test_fisher_known_values(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        from stats import fisher_two_sided
+        self.assertAlmostEqual(fisher_two_sided(5, 10, 5, 10), 1.0)
+        self.assertLess(fisher_two_sided(15, 15, 0, 15), 1e-6)
+
+    def test_advise_separates_fix_from_noise(self):
+        out = self.cli("advise.py", self.a).stdout
+        self.assertIn("fixed by: prio 0/15", out)
+        self.assertIn("not distinguishable from no hardening: budget 14/15", out)
+
+    def test_diff_flags_difference_and_gates(self):
+        r = self.cli("diff.py", self.a, self.b, "--fail-on-diff")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("DIFFERENT", r.stdout)
+        self.assertIn("budget", r.stdout)
+        self.assertEqual(self.cli("diff.py", self.a, self.a, "--fail-on-diff").returncode, 0)

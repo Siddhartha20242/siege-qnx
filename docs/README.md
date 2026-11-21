@@ -12,6 +12,7 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 | [`name-squatting.md`](name-squatting.md) | A process that takes the detector's service name after a restart, why no CPU setting helps, and the owner check that does |
 | [`threads.md`](threads.md) | Do more server threads stop the flood? No: two flooding clients still failed every run with 3 threads. Includes a run I had to discard because of my own bug |
 | [`server-limit.md`](server-limit.md) | A per-client CPU budget inside the detector: the flood failed 0 of 15 runs with it and 15 of 15 without, and the sweep shows where it stops working |
+| [`advise-and-diff.md`](advise-and-diff.md) | `./siege advise` (which setting fixed each attack, with significance) and `./siege diff` (emulator against a board, cell by cell) |
 | [`impact.md`](impact.md) | Who would use Siege, what it changes in practice, and what I am not claiming |
 | [`judging-map.md`](judging-map.md) | Where each kind of judging question is answered, with how strong the evidence is and the gaps I cannot close |
 | [`why-qnx.md`](why-qnx.md) | Which findings depend on how QNX works and which would hold on any fixed-priority scheduler, with the history behind priority inversion |
