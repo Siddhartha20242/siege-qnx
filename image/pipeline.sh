@@ -104,7 +104,7 @@ ATK_PIDS=""
 if [ -n "$ATK" ]; then
     sleep $ATK_DELAY
     for a in $ATK; do
-        $ON_ATK attacker -m $a -d $((DUR - ATK_DELAY + 1)) -P $ATK_PRIO ${ATK_SS:+-s $ATK_SS} ${ATK_RATE:+-r $ATK_RATE} ${ATK_WORK:+-w $ATK_WORK} &
+        $ON_ATK attacker -m $a -d $((DUR - ATK_DELAY + 1)) -P $ATK_PRIO ${ATK_SS:+-s $ATK_SS} ${ATK_RATE:+-r $ATK_RATE} ${ATK_WORK:+-w $ATK_WORK} ${ATK_N:+-n $ATK_N} &
         ATK_PIDS="$ATK_PIDS $!"
     done
 fi

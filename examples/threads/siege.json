@@ -1,0 +1,100 @@
+{
+  "deadline_ms": 20,
+  "tolerance_permille": 20,
+  "recovery_ms": 500,
+  "duration_s": 5,
+  "runs": 15,
+  "profiles": [
+    "none"
+  ],
+  "scenarios": [
+    {
+      "label": "baseline, 2 detector threads",
+      "env": {
+        "DET_THREADS": 2
+      },
+      "expect": {
+        "none": "pass"
+      }
+    },
+    {
+      "label": "workflood @prio 30, 1 flood thread, 1 detector thread",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "ATK_N": 1,
+        "DET_THREADS": 1
+      },
+      "expect": {
+        "none": "fail"
+      },
+      "note": "PREDICTION written before the run (uncertain): one flooding client already keeps the only server thread busy, so the camera's requests wait behind it and the pipeline fails, as it does with two flood threads"
+    },
+    {
+      "label": "workflood @prio 30, 1 flood thread, 2 detector threads",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "ATK_N": 1,
+        "DET_THREADS": 2
+      },
+      "expect": {
+        "none": "pass"
+      },
+      "note": "PREDICTION written before the run: the flood occupies one detector thread and one CPU, a second thread serves the camera on the other CPU, so the pipeline survives. If this fails, serial service by a single thread is not what the flood exploits (or CPU contention matters more)"
+    },
+    {
+      "label": "workflood @prio 30, 2 flood threads, 2 detector threads",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "ATK_N": 2,
+        "DET_THREADS": 2
+      },
+      "expect": {
+        "none": "fail"
+      },
+      "note": "PREDICTION written before the run: two flooding threads occupy both detector threads and both CPUs at priority 30, so the pipeline fails again; more server threads do not help once the flood can use all of them"
+    },
+    {
+      "label": "workflood @prio 30, 2 flood threads, 1 detector thread",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "ATK_N": 2,
+        "DET_THREADS": 1
+      },
+      "expect": {
+        "none": "fail"
+      },
+      "note": "PREDICTION written after run 1: with two flooding clients there is always a priority-30 request queued, so the camera's frame is never picked: it fails (the 15/15 headline, repeated in this configuration)"
+    },
+    {
+      "label": "workflood @prio 30, 2 flood threads, 3 detector threads",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "ATK_N": 2,
+        "DET_THREADS": 3
+      },
+      "expect": {
+        "none": "fail"
+      },
+      "note": "PREDICTION written after run 1: the two flood threads take two detector threads and both CPUs at priority 30, so the third thread cannot get a CPU at priority 10: more threads do not help, because the limit is CPU, not threads"
+    },
+    {
+      "label": "workflood @prio 30, 1 flood thread, 1 detector thread (repeat)",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "ATK_N": 1,
+        "DET_THREADS": 1
+      },
+      "expect": {
+        "none": "pass"
+      },
+      "note": "PREDICTION written after run 1: a single flooder leaves a gap between its reply and its next send, in which the camera's queued frame is received, so the pipeline survives; run 1 gave 1 of 15 failed"
+    }
+  ],
+  "note": "Scenarios 1-4 and their predictions were written before run 1. Run 1 had a bug in my multi-thread idle exit (a spare thread ended the whole detector after 5 idle seconds), so it is kept only as a record (results/run1-idle-exit-bug.json). Scenarios 5-7 and their predictions were written AFTER seeing run 1, so they are not blind. Run 2 is the same detector with the bug fixed."
+}

@@ -1,0 +1,61 @@
+{
+  "deadline_ms": 20,
+  "tolerance_permille": 20,
+  "recovery_ms": 500,
+  "duration_s": 5,
+  "runs": 10,
+  "profiles": [
+    "none"
+  ],
+  "note": "Sensitivity sweep of the per-client limit. Written AFTER the first limit run, so none of these predictions is blind.",
+  "scenarios": [
+    {
+      "label": "workflood @prio 30, limit 500 passes/s",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "DET_LIMIT": 500
+      },
+      "expect": {
+        "none": "pass"
+      },
+      "note": "PREDICTION written after seeing the 1500 result, no strong prior: a tighter budget than 1500 should also protect the pipeline (the camera needs about 90 passes/s)"
+    },
+    {
+      "label": "workflood @prio 30, limit 5000 passes/s",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "DET_LIMIT": 5000
+      },
+      "expect": {
+        "none": "pass"
+      },
+      "note": "PREDICTION written after the 1500 result (uncertain): 3x looser, still well under what an unlimited flood consumes"
+    },
+    {
+      "label": "workflood @prio 30, limit 20000 passes/s",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "DET_LIMIT": 20000
+      },
+      "expect": {
+        "none": "fail"
+      },
+      "note": "PREDICTION written after the 1500 result (uncertain): near the CPU the detector can supply, the limit stops binding and the flood should break the pipeline again"
+    },
+    {
+      "label": "workflood @prio 30, limit 100000 passes/s",
+      "attacker": "workflood",
+      "prio": 30,
+      "env": {
+        "DET_LIMIT": 100000
+      },
+      "expect": {
+        "none": "fail"
+      },
+      "note": "PREDICTION written after the 1500 result: far above what the detector can compute per second, so it behaves like no limit"
+    }
+  ]
+}

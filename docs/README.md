@@ -10,6 +10,8 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 | [`patterns.md`](patterns.md) | Each finding as a named pattern: symptom, cause, how Siege shows it, what fixes it and what does not |
 | [`more-attackers.md`](more-attackers.md) | Memory-bandwidth, timer-storm and kernel-call attackers and what they did and did not show |
 | [`name-squatting.md`](name-squatting.md) | A process that takes the detector's service name after a restart, why no CPU setting helps, and the owner check that does |
+| [`threads.md`](threads.md) | Do more server threads stop the flood? No: two flooding clients still failed every run with 3 threads. Includes a run I had to discard because of my own bug |
+| [`server-limit.md`](server-limit.md) | A per-client CPU budget inside the detector: the flood failed 0 of 15 runs with it and 15 of 15 without, and the sweep shows where it stops working |
 | [`why-qnx.md`](why-qnx.md) | Which findings depend on how QNX works and which would hold on any fixed-priority scheduler, with the history behind priority inversion |
 | [`adas-isolation.md`](adas-isolation.md) | The same pipeline configured as a 30 Hz front-camera driver-assistance stack sharing a machine with lower-criticality software, and how the findings map to freedom-from-interference vocabulary |
 | [`security-policy.md`](security-policy.md) | QNX security policies (connect denial, priority ceiling, name-attach denial) against the scheduling profiles, with the predictions made before the runs |

@@ -1,0 +1,3357 @@
+[
+ {
+  "target": "emulator",
+  "profile": "none",
+  "scenario": "baseline, 2 detector threads",
+  "atk": "",
+  "atk_prio": 10,
+  "extra": {
+   "DET_THREADS": 2
+  },
+  "host_load1": 4.57,
+  "runs": [
+   {
+    "fail": true,
+    "late": 9,
+    "lost": 4,
+    "stalls": 0,
+    "p50": 2190,
+    "p99": 48644,
+    "max": 77804,
+    "outages": 0,
+    "max_gap_ms": 90,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 9,
+      "lost": 4,
+      "p50": 2574,
+      "p99": 77804,
+      "max": 77804
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2128,
+      "p99": 3490,
+      "max": 3490
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2160,
+      "p99": 5692,
+      "max": 5692
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2020,
+      "p99": 3396,
+      "max": 3396
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 2,
+    "lost": 2,
+    "stalls": 0,
+    "p50": 1808,
+    "p99": 13532,
+    "max": 39276,
+    "outages": 0,
+    "max_gap_ms": 57,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1712,
+      "p99": 3552,
+      "max": 3552
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1958,
+      "p99": 3356,
+      "max": 3356
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1586,
+      "p99": 3560,
+      "max": 3560
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1756,
+      "p99": 7772,
+      "max": 7772
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 29,
+    "p50": 2352,
+    "p99": 7720,
+    "max": 11426,
+    "outages": 0,
+    "max_gap_ms": 29,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2560,
+      "p99": 7720,
+      "max": 7720
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2289,
+      "p99": 5011,
+      "max": 5011
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2490,
+      "p99": 11426,
+      "max": 11426
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2211,
+      "p99": 3405,
+      "max": 3405
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 2178,
+    "p99": 4282,
+    "max": 5244,
+    "outages": 0,
+    "max_gap_ms": 22,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2272,
+      "p99": 3868,
+      "max": 3868
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2244,
+      "p99": 5130,
+      "max": 5130
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2014,
+      "p99": 5244,
+      "max": 5244
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1974,
+      "p99": 3360,
+      "max": 3360
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 29,
+    "p50": 1476,
+    "p99": 5694,
+    "max": 11480,
+    "outages": 0,
+    "max_gap_ms": 30,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1588,
+      "p99": 5694,
+      "max": 5694
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1470,
+      "p99": 2558,
+      "max": 2558
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1556,
+      "p99": 11480,
+      "max": 11480
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1438,
+      "p99": 2458,
+      "max": 2458
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 29,
+    "p50": 1702,
+    "p99": 3196,
+    "max": 7384,
+    "outages": 0,
+    "max_gap_ms": 24,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1580,
+      "p99": 2886,
+      "max": 2886
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1964,
+      "p99": 7384,
+      "max": 7384
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1660,
+      "p99": 3022,
+      "max": 3022
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1864,
+      "p99": 3196,
+      "max": 3196
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 1312,
+    "p99": 5528,
+    "max": 13204,
+    "outages": 0,
+    "max_gap_ms": 27,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1358,
+      "p99": 13204,
+      "max": 13204
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1305,
+      "p99": 4400,
+      "max": 4400
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1415,
+      "p99": 2744,
+      "max": 2744
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1230,
+      "p99": 2501,
+      "max": 2501
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 2,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 1554,
+    "p99": 12814,
+    "max": 52388,
+    "outages": 0,
+    "max_gap_ms": 68,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 2,
+      "lost": 0,
+      "p50": 1624,
+      "p99": 52388,
+      "max": 52388
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1536,
+      "p99": 9488,
+      "max": 9488
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1626,
+      "p99": 3256,
+      "max": 3256
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1662,
+      "p99": 3012,
+      "max": 3012
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 1592,
+    "p99": 8344,
+    "max": 9818,
+    "outages": 0,
+    "max_gap_ms": 28,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1560,
+      "p99": 2752,
+      "max": 2752
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2252,
+      "p99": 9818,
+      "max": 9818
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1516,
+      "p99": 2932,
+      "max": 2932
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1552,
+      "p99": 2876,
+      "max": 2876
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 1400,
+    "p99": 2780,
+    "max": 3300,
+    "outages": 0,
+    "max_gap_ms": 22,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1490,
+      "p99": 3300,
+      "max": 3300
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1352,
+      "p99": 2298,
+      "max": 2298
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1480,
+      "p99": 2522,
+      "max": 2522
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1350,
+      "p99": 2528,
+      "max": 2528
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 2074,
+    "p99": 3512,
+    "max": 6812,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2104,
+      "p99": 6812,
+      "max": 6812
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2086,
+      "p99": 3244,
+      "max": 3244
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1944,
+      "p99": 3512,
+      "max": 3512
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2096,
+      "p99": 2696,
+      "max": 2696
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 2044,
+    "p99": 3732,
+    "max": 15386,
+    "outages": 0,
+    "max_gap_ms": 33,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2202,
+      "p99": 3064,
+      "max": 3064
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2032,
+      "p99": 15386,
+      "max": 15386
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2102,
+      "p99": 3588,
+      "max": 3588
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1922,
+      "p99": 3310,
+      "max": 3310
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 30,
+    "p50": 1519,
+    "p99": 2790,
+    "max": 2882,
+    "outages": 0,
+    "max_gap_ms": 21,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1555,
+      "p99": 2569,
+      "max": 2569
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1511,
+      "p99": 2466,
+      "max": 2466
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1488,
+      "p99": 2790,
+      "max": 2790
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1529,
+      "p99": 2853,
+      "max": 2853
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1918,
+    "p99": 10116,
+    "max": 19357,
+    "outages": 0,
+    "max_gap_ms": 31,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1918,
+      "p99": 10116,
+      "max": 10116
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2484,
+      "p99": 19357,
+      "max": 19357
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1765,
+      "p99": 2713,
+      "max": 2713
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1967,
+      "p99": 5342,
+      "max": 5342
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 0,
+    "lost": 0,
+    "stalls": 29,
+    "p50": 1525,
+    "p99": 3512,
+    "max": 5199,
+    "outages": 0,
+    "max_gap_ms": 23,
+    "abandoned": 1,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1738,
+      "p99": 5199,
+      "max": 5199
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1605,
+      "p99": 3602,
+      "max": 3602
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1377,
+      "p99": 3146,
+      "max": 3146
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1187,
+      "p99": 2861,
+      "max": 2861
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   }
+  ]
+ },
+ {
+  "target": "emulator",
+  "profile": "none",
+  "scenario": "workflood @prio 30, 1 flood thread, 1 detector thread",
+  "atk": "workflood",
+  "atk_prio": 30,
+  "extra": {
+   "ATK_N": 1,
+   "DET_THREADS": 1
+  },
+  "host_load1": 8.15,
+  "runs": [
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 1,
+    "stalls": 0,
+    "p50": 3087,
+    "p99": 8469,
+    "max": 9184,
+    "outages": 0,
+    "max_gap_ms": 36,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1540,
+      "p99": 2869,
+      "max": 2869
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3774,
+      "p99": 8322,
+      "max": 8322
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3297,
+      "p99": 8797,
+      "max": 8797
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3554,
+      "p99": 9184,
+      "max": 9184
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 1,
+    "stalls": 0,
+    "p50": 3292,
+    "p99": 9346,
+    "max": 10940,
+    "outages": 0,
+    "max_gap_ms": 36,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1952,
+      "p99": 5808,
+      "max": 5808
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 1,
+      "p50": 3800,
+      "p99": 10940,
+      "max": 10940
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3806,
+      "p99": 8890,
+      "max": 8890
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3856,
+      "p99": 10398,
+      "max": 10398
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3486,
+    "p99": 8878,
+    "max": 9848,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2328,
+      "p99": 3960,
+      "max": 3960
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 4192,
+      "p99": 8924,
+      "max": 8924
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 4162,
+      "p99": 8878,
+      "max": 8878
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3934,
+      "p99": 7952,
+      "max": 7952
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 1,
+    "stalls": 0,
+    "p50": 3697,
+    "p99": 8499,
+    "max": 8583,
+    "outages": 0,
+    "max_gap_ms": 40,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1825,
+      "p99": 5366,
+      "max": 5366
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 1,
+      "p50": 4149,
+      "p99": 8197,
+      "max": 8197
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 4734,
+      "p99": 8499,
+      "max": 8499
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 4121,
+      "p99": 8583,
+      "max": 8583
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 2,
+    "lost": 6,
+    "stalls": 0,
+    "p50": 3400,
+    "p99": 17680,
+    "max": 27226,
+    "outages": 0,
+    "max_gap_ms": 77,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1908,
+      "p99": 5280,
+      "max": 5280
+     },
+     {
+      "t": 2,
+      "late": 2,
+      "lost": 6,
+      "p50": 4306,
+      "p99": 27226,
+      "max": 27226
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 4340,
+      "p99": 9386,
+      "max": 9386
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3656,
+      "p99": 8336,
+      "max": 8336
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3284,
+    "p99": 8492,
+    "max": 9880,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1942,
+      "p99": 3984,
+      "max": 3984
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3742,
+      "p99": 9508,
+      "max": 9508
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3986,
+      "p99": 8492,
+      "max": 8492
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3662,
+      "p99": 9880,
+      "max": 9880
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3548,
+    "p99": 8906,
+    "max": 9004,
+    "outages": 0,
+    "max_gap_ms": 26,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2042,
+      "p99": 3246,
+      "max": 3246
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 4308,
+      "p99": 9004,
+      "max": 9004
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 4210,
+      "p99": 8590,
+      "max": 8590
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 4092,
+      "p99": 8342,
+      "max": 8342
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3446,
+    "p99": 8910,
+    "max": 10877,
+    "outages": 0,
+    "max_gap_ms": 26,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1697,
+      "p99": 6514,
+      "max": 6514
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3535,
+      "p99": 5680,
+      "max": 5680
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3724,
+      "p99": 10877,
+      "max": 10877
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3822,
+      "p99": 8516,
+      "max": 8516
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3127,
+    "p99": 8407,
+    "max": 10148,
+    "outages": 0,
+    "max_gap_ms": 27,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1691,
+      "p99": 3018,
+      "max": 3018
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3507,
+      "p99": 7331,
+      "max": 7331
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3821,
+      "p99": 10148,
+      "max": 10148
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3809,
+      "p99": 8264,
+      "max": 8264
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 1,
+    "stalls": 0,
+    "p50": 2958,
+    "p99": 8196,
+    "max": 9608,
+    "outages": 0,
+    "max_gap_ms": 38,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1402,
+      "p99": 4080,
+      "max": 4080
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3670,
+      "p99": 8250,
+      "max": 8250
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 1,
+      "p50": 3138,
+      "p99": 6704,
+      "max": 6704
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3534,
+      "p99": 9608,
+      "max": 9608
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3695,
+    "p99": 8335,
+    "max": 9788,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2220,
+      "p99": 3356,
+      "max": 3356
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3859,
+      "p99": 7618,
+      "max": 7618
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 4424,
+      "p99": 8244,
+      "max": 8244
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 4588,
+      "p99": 9788,
+      "max": 9788
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2986,
+    "p99": 8204,
+    "max": 9883,
+    "outages": 0,
+    "max_gap_ms": 28,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1582,
+      "p99": 2570,
+      "max": 2570
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3328,
+      "p99": 7475,
+      "max": 7475
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3789,
+      "p99": 9883,
+      "max": 9883
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3672,
+      "p99": 8759,
+      "max": 8759
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3343,
+    "p99": 9221,
+    "max": 10031,
+    "outages": 0,
+    "max_gap_ms": 28,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2003,
+      "p99": 4862,
+      "max": 4862
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3900,
+      "p99": 9701,
+      "max": 9701
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 4129,
+      "p99": 9221,
+      "max": 9221
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3733,
+      "p99": 10031,
+      "max": 10031
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3026,
+    "p99": 9126,
+    "max": 9614,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1680,
+      "p99": 2828,
+      "max": 2828
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3096,
+      "p99": 8356,
+      "max": 8356
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3914,
+      "p99": 9342,
+      "max": 9342
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3724,
+      "p99": 9614,
+      "max": 9614
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 3045,
+    "p99": 8537,
+    "max": 9985,
+    "outages": 0,
+    "max_gap_ms": 24,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1761,
+      "p99": 2719,
+      "max": 2719
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 3633,
+      "p99": 7450,
+      "max": 7450
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 3758,
+      "p99": 8537,
+      "max": 8537
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 3777,
+      "p99": 9985,
+      "max": 9985
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   }
+  ]
+ },
+ {
+  "target": "emulator",
+  "profile": "none",
+  "scenario": "workflood @prio 30, 1 flood thread, 2 detector threads",
+  "atk": "workflood",
+  "atk_prio": 30,
+  "extra": {
+   "ATK_N": 1,
+   "DET_THREADS": 2
+  },
+  "host_load1": 9.83,
+  "runs": [
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1472,
+    "p99": 5600,
+    "max": 6164,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1520,
+      "p99": 2556,
+      "max": 2556
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1366,
+      "p99": 6152,
+      "max": 6152
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1462,
+      "p99": 5108,
+      "max": 5108
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1576,
+      "p99": 6164,
+      "max": 6164
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1870,
+    "p99": 7651,
+    "max": 16788,
+    "outages": 0,
+    "max_gap_ms": 33,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1577,
+      "p99": 3051,
+      "max": 3051
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2249,
+      "p99": 16788,
+      "max": 16788
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1937,
+      "p99": 7587,
+      "max": 7587
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1599,
+      "p99": 5680,
+      "max": 5680
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1850,
+    "p99": 6562,
+    "max": 6671,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1779,
+      "p99": 2923,
+      "max": 2923
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2071,
+      "p99": 6407,
+      "max": 6407
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1789,
+      "p99": 5263,
+      "max": 5263
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1727,
+      "p99": 6671,
+      "max": 6671
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2286,
+    "p99": 6078,
+    "max": 6660,
+    "outages": 0,
+    "max_gap_ms": 24,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2286,
+      "p99": 3990,
+      "max": 3990
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2200,
+      "p99": 4686,
+      "max": 4686
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2682,
+      "p99": 6660,
+      "max": 6660
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2210,
+      "p99": 4692,
+      "max": 4692
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1540,
+    "p99": 6320,
+    "max": 6364,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1546,
+      "p99": 2428,
+      "max": 2428
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1570,
+      "p99": 4784,
+      "max": 4784
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1316,
+      "p99": 6294,
+      "max": 6294
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1716,
+      "p99": 6328,
+      "max": 6328
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 1,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1541,
+    "p99": 10455,
+    "max": 24289,
+    "outages": 0,
+    "max_gap_ms": 42,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1328,
+      "p99": 4014,
+      "max": 4014
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1510,
+      "p99": 6324,
+      "max": 6324
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1523,
+      "p99": 5460,
+      "max": 5460
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1688,
+      "p99": 6479,
+      "max": 6479
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1608,
+    "p99": 6231,
+    "max": 6512,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1443,
+      "p99": 2480,
+      "max": 2480
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2066,
+      "p99": 6409,
+      "max": 6409
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1571,
+      "p99": 6512,
+      "max": 6512
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1691,
+      "p99": 5381,
+      "max": 5381
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 7,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2255,
+    "p99": 42786,
+    "max": 57142,
+    "outages": 0,
+    "max_gap_ms": 72,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1885,
+      "p99": 3765,
+      "max": 3765
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1946,
+      "p99": 6807,
+      "max": 6807
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2310,
+      "p99": 42786,
+      "max": 42786
+     },
+     {
+      "t": 4,
+      "late": 6,
+      "lost": 0,
+      "p50": 4534,
+      "p99": 57142,
+      "max": 57142
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2092,
+    "p99": 5874,
+    "max": 7834,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2068,
+      "p99": 3312,
+      "max": 3312
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2036,
+      "p99": 4794,
+      "max": 4794
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2076,
+      "p99": 5874,
+      "max": 5874
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2022,
+      "p99": 5698,
+      "max": 5698
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1660,
+    "p99": 6350,
+    "max": 6500,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1442,
+      "p99": 2956,
+      "max": 2956
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1756,
+      "p99": 6360,
+      "max": 6360
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1462,
+      "p99": 6350,
+      "max": 6350
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1646,
+      "p99": 6208,
+      "max": 6208
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 1365,
+    "p99": 6516,
+    "max": 17912,
+    "outages": 0,
+    "max_gap_ms": 35,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1141,
+      "p99": 2408,
+      "max": 2408
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 1467,
+      "p99": 6602,
+      "max": 6602
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 1380,
+      "p99": 6516,
+      "max": 6516
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 1433,
+      "p99": 17912,
+      "max": 17912
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2321,
+    "p99": 6947,
+    "max": 7356,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2061,
+      "p99": 3410,
+      "max": 3410
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2411,
+      "p99": 7356,
+      "max": 7356
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2654,
+      "p99": 6757,
+      "max": 6757
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2823,
+      "p99": 7183,
+      "max": 7183
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2332,
+    "p99": 6891,
+    "max": 7689,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2277,
+      "p99": 3512,
+      "max": 3512
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2337,
+      "p99": 5990,
+      "max": 5990
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2407,
+      "p99": 6248,
+      "max": 6248
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2706,
+      "p99": 7689,
+      "max": 7689
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2160,
+    "p99": 6986,
+    "max": 7270,
+    "outages": 0,
+    "max_gap_ms": 25,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 1816,
+      "p99": 2830,
+      "max": 2830
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2246,
+      "p99": 6986,
+      "max": 6986
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2502,
+      "p99": 6010,
+      "max": 6010
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2602,
+      "p99": 6978,
+      "max": 6978
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": false,
+    "late": 0,
+    "lost": 0,
+    "stalls": 0,
+    "p50": 2322,
+    "p99": 7074,
+    "max": 8700,
+    "outages": 0,
+    "max_gap_ms": 26,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2148,
+      "p99": 4472,
+      "max": 4472
+     },
+     {
+      "t": 2,
+      "late": 0,
+      "lost": 0,
+      "p50": 2316,
+      "p99": 7066,
+      "max": 7066
+     },
+     {
+      "t": 3,
+      "late": 0,
+      "lost": 0,
+      "p50": 2530,
+      "p99": 8700,
+      "max": 8700
+     },
+     {
+      "t": 4,
+      "late": 0,
+      "lost": 0,
+      "p50": 2422,
+      "p99": 7074,
+      "max": 7074
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   }
+  ]
+ },
+ {
+  "target": "emulator",
+  "profile": "none",
+  "scenario": "workflood @prio 30, 2 flood threads, 2 detector threads",
+  "atk": "workflood",
+  "atk_prio": 30,
+  "extra": {
+   "ATK_N": 2,
+   "DET_THREADS": 2
+  },
+  "host_load1": 9.53,
+  "runs": [
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 38,
+    "stalls": 48,
+    "p50": 2516974,
+    "p99": 4911165,
+    "max": 4950071,
+    "outages": 0,
+    "max_gap_ms": 2875,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 1,
+      "lost": 0,
+      "p50": 2076,
+      "p99": 57191,
+      "max": 57191
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2912918,
+      "p99": 2912918,
+      "max": 2912918
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4950071,
+      "p99": 4950071,
+      "max": 4950071
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4930715,
+      "p99": 4930715,
+      "max": 4930715
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4911165,
+      "p99": 4911165,
+      "max": 4911165
+     },
+     {
+      "t": 6,
+      "late": 50,
+      "lost": 10,
+      "p50": 4417518,
+      "p99": 4891941,
+      "max": 4891941
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 39,
+    "stalls": 22,
+    "p50": 2537858,
+    "p99": 4935300,
+    "max": 4972482,
+    "outages": 0,
+    "max_gap_ms": 2700,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 1868,
+      "p99": 2682158,
+      "max": 2682158
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4972482,
+      "p99": 4972482,
+      "max": 4972482
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4953342,
+      "p99": 4953342,
+      "max": 4953342
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 1,
+      "p50": 4914314,
+      "p99": 4914314,
+      "max": 4914314
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4935300,
+      "p99": 4935300,
+      "max": 4935300
+     },
+     {
+      "t": 6,
+      "late": 42,
+      "lost": 9,
+      "p50": 4499530,
+      "p99": 4895634,
+      "max": 4895634
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 33,
+    "stalls": 37,
+    "p50": 2477065,
+    "p99": 4893184,
+    "max": 4931263,
+    "outages": 0,
+    "max_gap_ms": 2904,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 2,
+      "late": 1,
+      "lost": 0,
+      "p50": 1907,
+      "p99": 1064040,
+      "max": 1064040
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2063312,
+      "p99": 2063312,
+      "max": 2063312
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2046500,
+      "p99": 2046500,
+      "max": 2046500
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4931263,
+      "p99": 4931263,
+      "max": 4931263
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4912213,
+      "p99": 4912213,
+      "max": 4912213
+     },
+     {
+      "t": 6,
+      "late": 47,
+      "lost": 9,
+      "p50": 4437607,
+      "p99": 4893184,
+      "max": 4893184
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 32,
+    "stalls": 31,
+    "p50": 2380077,
+    "p99": 4738071,
+    "max": 4776830,
+    "outages": 0,
+    "max_gap_ms": 1223,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 1,
+      "lost": 0,
+      "p50": 2088,
+      "p99": 36444,
+      "max": 36444
+     },
+     {
+      "t": 2,
+      "late": 1,
+      "lost": 0,
+      "p50": 1239581,
+      "p99": 1239581,
+      "max": 1239581
+     },
+     {
+      "t": 3,
+      "late": 3,
+      "lost": 0,
+      "p50": 1864095,
+      "p99": 2029716,
+      "max": 2029716
+     },
+     {
+      "t": 5,
+      "late": 5,
+      "lost": 0,
+      "p50": 2315984,
+      "p99": 3843169,
+      "max": 3843169
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4383308,
+      "p99": 4383308,
+      "max": 4383308
+     },
+     {
+      "t": 6,
+      "late": 29,
+      "lost": 6,
+      "p50": 4500805,
+      "p99": 4776830,
+      "max": 4776830
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 38,
+    "stalls": 15,
+    "p50": 2454400,
+    "p99": 4833171,
+    "max": 4861120,
+    "outages": 0,
+    "max_gap_ms": 1737,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 2,
+      "late": 1,
+      "lost": 0,
+      "p50": 1982,
+      "p99": 1442385,
+      "max": 1442385
+     },
+     {
+      "t": 2,
+      "late": 1,
+      "lost": 0,
+      "p50": 1553778,
+      "p99": 1553778,
+      "max": 1553778
+     },
+     {
+      "t": 3,
+      "late": 2,
+      "lost": 0,
+      "p50": 2164342,
+      "p99": 2164342,
+      "max": 2164342
+     },
+     {
+      "t": 4,
+      "late": 2,
+      "lost": 0,
+      "p50": 3143810,
+      "p99": 3143810,
+      "max": 3143810
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4861120,
+      "p99": 4861120,
+      "max": 4861120
+     },
+     {
+      "t": 6,
+      "late": 57,
+      "lost": 9,
+      "p50": 4298222,
+      "p99": 4852814,
+      "max": 4852814
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 36,
+    "stalls": 44,
+    "p50": 2495958,
+    "p99": 4857368,
+    "max": 4875190,
+    "outages": 0,
+    "max_gap_ms": 1672,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 1,
+      "lost": 0,
+      "p50": 1292,
+      "p99": 298450,
+      "max": 298450
+     },
+     {
+      "t": 2,
+      "late": 1,
+      "lost": 0,
+      "p50": 1931456,
+      "p99": 1931456,
+      "max": 1931456
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2526746,
+      "p99": 2526746,
+      "max": 2526746
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4179150,
+      "p99": 4179150,
+      "max": 4179150
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4875190,
+      "p99": 4875190,
+      "max": 4875190
+     },
+     {
+      "t": 6,
+      "late": 45,
+      "lost": 7,
+      "p50": 4456588,
+      "p99": 4871522,
+      "max": 4871522
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 202,
+    "lost": 37,
+    "stalls": 16,
+    "p50": 2458830,
+    "p99": 4833869,
+    "max": 4873460,
+    "outages": 0,
+    "max_gap_ms": 1247,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 2,
+      "late": 3,
+      "lost": 0,
+      "p50": 2299,
+      "p99": 1218272,
+      "max": 1218272
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2169443,
+      "p99": 2169443,
+      "max": 2169443
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2153447,
+      "p99": 2153447,
+      "max": 2153447
+     },
+     {
+      "t": 4,
+      "late": 2,
+      "lost": 0,
+      "p50": 3249564,
+      "p99": 3249564,
+      "max": 3249564
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4476972,
+      "p99": 4476972,
+      "max": 4476972
+     },
+     {
+      "t": 6,
+      "late": 49,
+      "lost": 9,
+      "p50": 4399516,
+      "p99": 4873460,
+      "max": 4873460
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 38,
+    "stalls": 28,
+    "p50": 2516626,
+    "p99": 4932530,
+    "max": 4971398,
+    "outages": 0,
+    "max_gap_ms": 2806,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 1812,
+      "p99": 2185274,
+      "max": 2185274
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4971398,
+      "p99": 4971398,
+      "max": 4971398
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4952084,
+      "p99": 4952084,
+      "max": 4952084
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4932530,
+      "p99": 4932530,
+      "max": 4932530
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4912968,
+      "p99": 4912968,
+      "max": 4912968
+     },
+     {
+      "t": 6,
+      "late": 51,
+      "lost": 13,
+      "p50": 4398288,
+      "p99": 4893394,
+      "max": 4893394
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 35,
+    "stalls": 26,
+    "p50": 2440771,
+    "p99": 4815387,
+    "max": 4854941,
+    "outages": 0,
+    "max_gap_ms": 2242,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 1666,
+      "p99": 2223254,
+      "max": 2223254
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2206602,
+      "p99": 2206602,
+      "max": 2206602
+     },
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 2422053,
+      "p99": 2422053,
+      "max": 2422053
+     },
+     {
+      "t": 5,
+      "late": 3,
+      "lost": 0,
+      "p50": 2440771,
+      "p99": 4590419,
+      "max": 4590419
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4706527,
+      "p99": 4706527,
+      "max": 4706527
+     },
+     {
+      "t": 6,
+      "late": 35,
+      "lost": 5,
+      "p50": 4518854,
+      "p99": 4854941,
+      "max": 4854941
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 36,
+    "stalls": 23,
+    "p50": 2516733,
+    "p99": 4852310,
+    "max": 4891904,
+    "outages": 0,
+    "max_gap_ms": 2087,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 3,
+      "late": 1,
+      "lost": 0,
+      "p50": 1280,
+      "p99": 2068441,
+      "max": 2068441
+     },
+     {
+      "t": 4,
+      "late": 1,
+      "lost": 0,
+      "p50": 3516277,
+      "p99": 3516277,
+      "max": 3516277
+     },
+     {
+      "t": 4,
+      "late": 1,
+      "lost": 0,
+      "p50": 3499573,
+      "p99": 3499573,
+      "max": 3499573
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4301720,
+      "p99": 4301720,
+      "max": 4301720
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4646334,
+      "p99": 4646334,
+      "max": 4646334
+     },
+     {
+      "t": 6,
+      "late": 42,
+      "lost": 8,
+      "p50": 4496551,
+      "p99": 4891904,
+      "max": 4891904
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 35,
+    "stalls": 13,
+    "p50": 2438500,
+    "p99": 4853973,
+    "max": 4891753,
+    "outages": 0,
+    "max_gap_ms": 2552,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 1,
+      "lost": 0,
+      "p50": 1538,
+      "p99": 129235,
+      "max": 129235
+     },
+     {
+      "t": 2,
+      "late": 2,
+      "lost": 0,
+      "p50": 1166928,
+      "p99": 1166928,
+      "max": 1166928
+     },
+     {
+      "t": 3,
+      "late": 2,
+      "lost": 0,
+      "p50": 2359488,
+      "p99": 2359488,
+      "max": 2359488
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4891753,
+      "p99": 4891753,
+      "max": 4891753
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4872462,
+      "p99": 4872462,
+      "max": 4872462
+     },
+     {
+      "t": 6,
+      "late": 41,
+      "lost": 10,
+      "p50": 4457805,
+      "p99": 4853973,
+      "max": 4853973
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 33,
+    "stalls": 13,
+    "p50": 2414262,
+    "p99": 4770980,
+    "max": 4810458,
+    "outages": 0,
+    "max_gap_ms": 1936,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 1,
+      "lost": 0,
+      "p50": 1636,
+      "p99": 102088,
+      "max": 102088
+     },
+     {
+      "t": 2,
+      "late": 5,
+      "lost": 0,
+      "p50": 459278,
+      "p99": 1672724,
+      "max": 1672724
+     },
+     {
+      "t": 4,
+      "late": 1,
+      "lost": 0,
+      "p50": 3589722,
+      "p99": 3589722,
+      "max": 3589722
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 3942476,
+      "p99": 3942476,
+      "max": 3942476
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4734936,
+      "p99": 4734936,
+      "max": 4734936
+     },
+     {
+      "t": 6,
+      "late": 56,
+      "lost": 7,
+      "p50": 4276276,
+      "p99": 4810458,
+      "max": 4810458
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 200,
+    "lost": 32,
+    "stalls": 31,
+    "p50": 2279023,
+    "p99": 4656168,
+    "max": 4695992,
+    "outages": 0,
+    "max_gap_ms": 1630,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 1,
+      "lost": 0,
+      "p50": 2040,
+      "p99": 80464,
+      "max": 80464
+     },
+     {
+      "t": 2,
+      "late": 7,
+      "lost": 0,
+      "p50": 110332,
+      "p99": 996803,
+      "max": 996803
+     },
+     {
+      "t": 3,
+      "late": 5,
+      "lost": 0,
+      "p50": 1748757,
+      "p99": 1860752,
+      "max": 1860752
+     },
+     {
+      "t": 4,
+      "late": 1,
+      "lost": 0,
+      "p50": 3471006,
+      "p99": 3471006,
+      "max": 3471006
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4649065,
+      "p99": 4649065,
+      "max": 4649065
+     },
+     {
+      "t": 6,
+      "late": 35,
+      "lost": 8,
+      "p50": 4359729,
+      "p99": 4695992,
+      "max": 4695992
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 198,
+    "lost": 31,
+    "stalls": 30,
+    "p50": 2416612,
+    "p99": 4675110,
+    "max": 4714612,
+    "outages": 0,
+    "max_gap_ms": 1037,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 1,
+      "late": 0,
+      "lost": 0,
+      "p50": 2236,
+      "p99": 10900,
+      "max": 10900
+     },
+     {
+      "t": 2,
+      "late": 2,
+      "lost": 0,
+      "p50": 1297494,
+      "p99": 1297494,
+      "max": 1297494
+     },
+     {
+      "t": 3,
+      "late": 3,
+      "lost": 0,
+      "p50": 1298374,
+      "p99": 2299758,
+      "max": 2299758
+     },
+     {
+      "t": 4,
+      "late": 5,
+      "lost": 0,
+      "p50": 2822684,
+      "p99": 3038034,
+      "max": 3038034
+     },
+     {
+      "t": 5,
+      "late": 3,
+      "lost": 0,
+      "p50": 3212146,
+      "p99": 3872646,
+      "max": 3872646
+     },
+     {
+      "t": 6,
+      "late": 47,
+      "lost": 8,
+      "p50": 4260394,
+      "p99": 4714612,
+      "max": 4714612
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   },
+   {
+    "fail": true,
+    "late": 199,
+    "lost": 36,
+    "stalls": 28,
+    "p50": 2513744,
+    "p99": 4850968,
+    "max": 4890600,
+    "outages": 0,
+    "max_gap_ms": 2027,
+    "abandoned": 0,
+    "samples": [
+     {
+      "t": 2,
+      "late": 1,
+      "lost": 0,
+      "p50": 1786,
+      "p99": 1509692,
+      "max": 1509692
+     },
+     {
+      "t": 4,
+      "late": 1,
+      "lost": 0,
+      "p50": 3517210,
+      "p99": 3517210,
+      "max": 3517210
+     },
+     {
+      "t": 4,
+      "late": 1,
+      "lost": 0,
+      "p50": 3499444,
+      "p99": 3499444,
+      "max": 3499444
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4374934,
+      "p99": 4374934,
+      "max": 4374934
+     },
+     {
+      "t": 5,
+      "late": 1,
+      "lost": 0,
+      "p50": 4486380,
+      "p99": 4486380,
+      "max": 4486380
+     },
+     {
+      "t": 6,
+      "late": 58,
+      "lost": 11,
+      "p50": 4336908,
+      "p99": 4890600,
+      "max": 4890600
+     }
+    ],
+    "monitor": [],
+    "checked": 0,
+    "wrong": 0,
+    "restart_ms": null,
+    "outage_ms": null
+   }
+  ]
+ }
+]

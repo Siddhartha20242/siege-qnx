@@ -71,6 +71,12 @@ pipeline outranks its neighbours, `isolate`: its own CPU, `budget`: the neighbou
 security policy loaded into the kernel); **workflood** is a neighbour that sends the shared detector expensive
 requests; **failed run** means the controller saw too many missed frames or a long silence.
 
+## Newest result: a server-side fix
+
+More detector threads did not stop the flood ([`docs/threads.md`](docs/threads.md)). A per-client CPU budget inside the detector did: the priority-30 flood failed
+**0 of 15** runs with a limit of 1,500 detector passes per second per sender, against 15 of 15 without it, and the protection fades as the limit is set higher
+([`docs/server-limit.md`](docs/server-limit.md)). QEMU only, one reference detector, and it only helps where you can change the server.
+
 ## The finding
 
 **An attacker that spent about 0.4% of the CPU itself (in a one-second kernel trace), but made the shared detector burn a whole CPU for it, broke the pipeline in 15 of 15 runs.**

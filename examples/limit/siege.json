@@ -1,0 +1,35 @@
+{
+  "deadline_ms": 20,
+  "tolerance_permille": 20,
+  "recovery_ms": 500,
+  "duration_s": 5,
+  "runs": 15,
+  "profiles": ["none"],
+  "scenarios": [
+    {
+      "label": "baseline, per-client limit 1500 passes/s",
+      "env": {"DET_LIMIT": 1500},
+      "expect": {"none": "pass"},
+      "note": "PREDICTION written before the run: the camera costs about 90 passes/s, far under the limit, so it is never limited"
+    },
+    {
+      "label": "workflood @prio 30, per-client limit 1500 passes/s",
+      "attacker": "workflood", "prio": 30,
+      "env": {"DET_LIMIT": 1500},
+      "expect": {"none": "pass"},
+      "note": "PREDICTION written before the run (uncertain): each flood request is rejected before any work is done once the flooder's bucket is empty, so the server's CPU use drops and the pipeline survives. The risk is that the server still has to receive and reject every message at priority 30, and a tight loop could keep it busy anyway"
+    },
+    {
+      "label": "workflood @prio 30 from 3 processes, per-client limit 1500 passes/s",
+      "attacker": "workflood workflood workflood", "prio": 30,
+      "env": {"DET_LIMIT": 1500},
+      "expect": {"none": "pass"},
+      "note": "PREDICTION written before the run (uncertain): every process gets its own bucket, so the total allowed work grows with the number of processes (3 x 1500 passes/s); whether that is still low enough depends on how much CPU a pass costs, which I have not measured"
+    },
+    {
+      "label": "workflood @prio 30, no limit (reference)",
+      "attacker": "workflood", "prio": 30,
+      "expect": {"none": "fail"}
+    }
+  ]
+}
