@@ -18,7 +18,7 @@ $(BIN)/frame_src: pipeline/scene.h pipeline/scene_hard.h
 
 # The controller's predictor uses expf and log1pf.
 $(BIN)/controller: pipeline/controller.c pipeline/common.h pipeline/monitor.h | $(BIN)
-	$(CC) $(CFLAGS) -o $@ $< -lm
+	$(CC) $(CFLAGS) -o $@ $< -lm -lslog2
 
 $(BIN)/ticker: examples/ticker/ticker.c pipeline/common.h | $(BIN)
 	$(CC) $(CFLAGS) -o $@ $<

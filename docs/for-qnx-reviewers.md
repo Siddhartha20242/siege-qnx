@@ -8,8 +8,14 @@
 | Security policy as a defence | `tools/gen_secpol.py`, `secpolcompile`, `secpolpush`, `on -T` | [`security-policy.md`](security-policy.md) |
 | CPU budgets | `SCHED_SPORADIC` | [`patterns.md`](patterns.md) |
 | Kernel trace | `TraceEvent` marks from the controller | [`trace-marks.md`](trace-marks.md) |
+| In-band CPU attribution | `/proc`, `devctl(DCMD_PROC_INFO)` in `pipeline/controller.c` | [`inband-attribution.md`](inband-attribution.md) |
+| System log | `slog2_register`, `slog2f`, read with `slog2info` | [`inband-attribution.md`](inband-attribution.md) |
 | Boot image | `image/ram.build` (`mkifs`, RAM-only) | [`../README.md`](../README.md) |
 | Two targets | aarch64le and x86-64, both in QEMU | [`pc.md`](pc.md) |
+
+## QNX facilities used, and ones I did not use
+Used: message passing and `_msg_info`, resource manager (`resmgr_attach`, `iofunc`), security policy (`secpolcompile`, `secpolpush`, `on -T`), `SCHED_SPORADIC`, priority-inheriting mutexes, `ThreadCtl` run masks, `TraceEvent` and `tracelogger`, `/proc` with `devctl`, `slog2`, a custom `mkifs` boot image, two architectures.
+Not used: pulses and timer events (I used `TimerTimeout` and `clock_nanosleep`), persistent publish/subscribe, graphics, networking stacks. They are not part of what Siege tests, and adding them would be decoration.
 
 ## Three files, with the lines to read
 | File | Lines | What is there |

@@ -12,6 +12,12 @@
 #include "common.h"
 #include <math.h>
 #include <sys/trace.h>
+#include <sys/slog2.h>
+#include <sys/procfs.h>
+#include <sys/debug.h>
+#include <dirent.h>
+#include <fcntl.h>
+#include <devctl.h>
 #include "monitor.h"
 
 #define TRACE_MARK_ID  1           /* user event id (0..1023) for a late frame in the kernel trace */
@@ -32,6 +38,110 @@ static void trace_mark(const char *what, unsigned a, unsigned b)
     if (TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, TRACE_MARK_ID, text) == -1 && trace_marks == 0)
         printf("TRACE user event failed: %s\n", strerror(errno));
     trace_marks++;
+}
+
+
+/* SIEGE_ATTR=1: when the controller sees a stall it asks the QNX process manager who has been using the CPU, in-band,
+ * without a trace: it walks /proc, reads each process's running time with devctl(DCMD_PROC_INFO) and compares it with the
+ * snapshot taken a moment earlier. The top three go to stdout (ATTR lines) and, with SIEGE_SLOG=1, to the slog2 buffer
+ * "siege" (read with slog2info). Best effort: a failure here must never disturb the measurement. */
+#define ATTR_MAX 64
+#define ATTR_MAX_CALLS 20
+typedef struct { pid_t pid; uint64_t cpu; char name[20]; } cpu_ent;
+static cpu_ent g_snap[ATTR_MAX];
+static int g_nsnap, g_attr_on, g_slog_on, g_attr_calls;
+static uint64_t g_snap_ns;
+static slog2_buffer_t g_slog;
+
+static void slog_init(void)
+{
+    slog2_buffer_set_config_t c;
+    memset(&c, 0, sizeof c);
+    c.buffer_set_name = "siege";
+    c.num_buffers = 1;
+    c.verbosity_level = SLOG2_INFO;
+    c.buffer_config[0].buffer_name = "controller";
+    c.buffer_config[0].num_pages = 4;
+    if (slog2_register(&c, &g_slog, 0) == 0) g_slog_on = 1;
+    else printf("SLOG2 register failed: %s\n", strerror(errno));
+}
+
+static int read_cpu(cpu_ent *out, int max)
+{
+    DIR *d = opendir("/proc");
+    if (!d) return 0;
+    int n = 0;
+    struct dirent *de;
+    while (n < max && (de = readdir(d))) {
+        pid_t pid = (pid_t)atoi(de->d_name);
+        if (pid <= 0) continue;
+        char path[48];
+        snprintf(path, sizeof path, "/proc/%d/as", (int)pid);
+        int fd = open(path, O_RDONLY);
+        if (fd < 0) continue;
+        debug_process_t info;
+        if (devctl(fd, DCMD_PROC_INFO, &info, sizeof info, NULL) == EOK) {
+            out[n].pid = pid;
+            out[n].cpu = info.utime + info.stime;
+            out[n].name[0] = 0;
+            close(fd);
+            snprintf(path, sizeof path, "/proc/%d/exefile", (int)pid);
+            int nf = open(path, O_RDONLY);
+            if (nf >= 0) {
+                char full[128];
+                ssize_t r = read(nf, full, sizeof full - 1);
+                close(nf);
+                if (r > 0) {
+                    full[r] = 0;
+                    const char *b = strrchr(full, '/');
+                    strncpy(out[n].name, b ? b + 1 : full, sizeof out[n].name - 1);
+                    out[n].name[sizeof out[n].name - 1] = 0;
+                }
+            }
+            n++;
+        } else close(fd);
+    }
+    closedir(d);
+    return n;
+}
+
+/* Take the baseline snapshot (called once a second) or, with report != NULL, compare with it. */
+static void attr_snapshot(void)
+{
+    if (!g_attr_on) return;
+    g_nsnap = read_cpu(g_snap, ATTR_MAX);
+    g_snap_ns = now_ns();
+}
+
+static void attr_report(const char *what, unsigned a, unsigned b)
+{
+    if (!g_attr_on || g_attr_calls >= ATTR_MAX_CALLS || !g_snap_ns) return;
+    g_attr_calls++;
+    cpu_ent cur[ATTR_MAX];
+    int nc = read_cpu(cur, ATTR_MAX);
+    uint64_t el = now_ns() - g_snap_ns;
+    if (!nc || !el) return;
+    struct { char name[20]; double pct; } top[3] = {{"", 0}, {"", 0}, {"", 0}};
+    for (int i = 0; i < nc; i++) {
+        uint64_t before = 0;
+        for (int j = 0; j < g_nsnap; j++) if (g_snap[j].pid == cur[i].pid) { before = g_snap[j].cpu; break; }
+        double pct = cur[i].cpu > before ? 100.0 * (double)(cur[i].cpu - before) / (double)el : 0.0;
+        for (int k = 0; k < 3; k++) {
+            if (pct > top[k].pct) {
+                for (int m = 2; m > k; m--) top[m] = top[m - 1];
+                top[k].pct = pct;
+                snprintf(top[k].name, sizeof top[k].name, "%s", strncmp(cur[i].name, "procnto", 7) == 0 ? "idle+kernel" : cur[i].name[0] ? cur[i].name : "?");
+                break;
+            }
+        }
+    }
+    char line[120];
+    snprintf(line, sizeof line, "%s=%.0f%% %s=%.0f%% %s=%.0f%%", top[0].name, top[0].pct, top[1].name, top[1].pct, top[2].name, top[2].pct);
+    printf("ATTR %s %u %u window_ms=%u top: %s (percent of one CPU)\n", what, a, b, (unsigned)(el / 1000000ULL), line);
+    if (g_slog_on) slog2f(g_slog, 0, SLOG2_WARNING, "%s %u %u: top cpu over %u ms: %s", what, a, b, (unsigned)(el / 1000000ULL), line);
+    memcpy(g_snap, cur, sizeof(cpu_ent) * (size_t)nc);   /* the next stall is compared with this one */
+    g_nsnap = nc;
+    g_snap_ns = now_ns();
 }
 
 static uint32_t lat_all[MAX_SAMPLES];
@@ -179,6 +289,9 @@ int main(int argc, char **argv)
      * seconds of this run's per-second summaries and predicts the verdict early. It sees
      * only what the controller measures. See tools/train_monitor.py and docs/predictor.md. */
     trace_marks_on = getenv("SIEGE_TRACE") && atoi(getenv("SIEGE_TRACE")) > 0;
+    g_attr_on = getenv("SIEGE_ATTR") && atoi(getenv("SIEGE_ATTR")) > 0;
+    if (getenv("SIEGE_SLOG") && atoi(getenv("SIEGE_SLOG")) > 0) slog_init();
+    attr_snapshot();
     int mon_on = getenv("MONITOR") && atoi(getenv("MONITOR")) > 0;
     pthread_t mon_tid;
     if (mon_on) pthread_create(&mon_tid, NULL, monitor_thread, NULL);
@@ -193,6 +306,7 @@ int main(int argc, char **argv)
             if (started) {
                 all.stalls++; win.stalls++;
                 trace_mark("stall", all.stalls, (unsigned)((now_ns() - last) / 1000000ULL));
+                attr_report("stall", all.stalls, (unsigned)((now_ns() - last) / 1000000ULL));
                 if (safe_silent_on && !silent_safe) {
                     uint64_t ms = (now_ns() - last) / 1000000ULL;
                     silent_safe = 1; silent_entries++; silent_ms_sum += ms;
@@ -301,6 +415,7 @@ int main(int argc, char **argv)
         if (n_win < MAX_SAMPLES) lat_win[n_win++] = lat_us;
 
         if (now >= next_report) {
+            attr_snapshot();
             secs = (uint32_t)((now - t0) / 1000000000ULL);
             pct_t p = percentiles(lat_win, n_win);
             printf("SUMMARY t=%u frames=%u late=%u lost=%u stalls=%u p50_us=%u p99_us=%u max_us=%u\n",

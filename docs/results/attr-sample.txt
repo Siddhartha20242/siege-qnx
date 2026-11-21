@@ -1,0 +1,41 @@
+# SIEGE_ATTR=1 SIEGE_SLOG=1, workflood @ prio 30, no hardening, QNX 8.0 aarch64 in QEMU, one run
+QNX localhost 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+# on -p 61r ksh -c 'IDLE_POLL=0 SIEGE_ATTR=1 SIEGE_SLOG=1 ATK=workflood ATK_PRIO=30 DEADLINE_MS=20 pipeline.sh 6' 2>&1 | grep -E 'ATTR|FINAL|RESULT'; echo EN""D1
+ATTR stall 1 101 window_ms=1105 top: idle+kernel=190% detector=9% frame_src=1% (percent of one CPU)
+ATTR stall 2 211 window_ms=106 top: detector=102% idle+kernel=98% controller=4% (percent of one CPU)
+ATTR stall 3 317 window_ms=105 top: detector=100% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 4 423 window_ms=105 top: detector=100% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 5 530 window_ms=106 top: detector=100% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 6 636 window_ms=106 top: detector=100% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 7 742 window_ms=105 top: detector=100% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 8 847 window_ms=105 top: detector=100% idle+kernel=98% controller=1% (percent of one CPU)
+ATTR stall 9 953 window_ms=106 top: detector=99% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 10 1060 window_ms=107 top: detector=99% idle+kernel=97% controller=2% (percent of one CPU)
+ATTR stall 11 1168 window_ms=112 top: detector=99% idle+kernel=90% controller=3% (percent of one CPU)
+ATTR stall 12 1280 window_ms=105 top: detector=100% idle+kernel=96% attacker=6% (percent of one CPU)
+ATTR stall 13 1387 window_ms=107 top: detector=99% idle+kernel=97% controller=2% (percent of one CPU)
+ATTR stall 14 1495 window_ms=109 top: detector=98% idle+kernel=96% controller=2% (percent of one CPU)
+ATTR stall 15 1604 window_ms=109 top: detector=100% idle+kernel=96% controller=3% (percent of one CPU)
+ATTR stall 16 1713 window_ms=109 top: detector=99% idle+kernel=96% controller=2% (percent of one CPU)
+ATTR stall 17 1823 window_ms=107 top: detector=99% idle+kernel=98% attacker=2% (percent of one CPU)
+ATTR stall 18 1931 window_ms=107 top: detector=99% idle+kernel=98% controller=2% (percent of one CPU)
+ATTR stall 19 2038 window_ms=108 top: detector=99% idle+kernel=96% controller=2% (percent of one CPU)
+ATTR stall 20 2145 window_ms=107 top: detector=100% idle+kernel=97% controller=2% (percent of one CPU)
+FINAL t=4 frames=50 late=0 lost=0 stalls=29 p50_us=4132 p99_us=4949 max_us=4949 outages=0 outage_frames=0 max_gap_ms=23 abandoned=1 checked=0 wrong=0
+RESULT FAIL late_pm=0 tol_pm=20 max_gap_ms=23 recovery_ms=500
+
+# slog2info (first lines)
+slog2info 2>&1 | grep siege | head -6; echo EN""D2
+Jan 01 00:00:03.291                    siege.49162           controller*     0  stall 1 101: top cpu over 1105 ms: idle+kernel=190% detector=9% frame_src=1%
+Jan 01 00:00:03.398                    siege.49162           controller      0  stall 2 211: top cpu over 106 ms: detector=102% idle+kernel=98% controller=4%
+Jan 01 00:00:03.504                    siege.49162           controller      0  stall 3 317: top cpu over 105 ms: detector=100% idle+kernel=98% controller=2%
+Jan 01 00:00:03.610                    siege.49162           controller      0  stall 4 423: top cpu over 105 ms: detector=100% idle+kernel=98% controller=2%
+Jan 01 00:00:03.717                    siege.49162           controller      0  stall 5 530: top cpu over 106 ms: detector=100% idle+kernel=98% controller=2%
+Jan 01 00:00:03.823                    siege.49162           controller      0  stall 6 636: top cpu over 106 ms: detector=100% idle+kernel=98% controller=2%
+END2
+# baseline, no attacker (SIEGE_ATTR=1): lines below are all of its ATTR/FINAL/RESULT output
+
+# IDLE_POLL=0 SIEGE_ATTR=1 pipeline.sh 4 2>&1 | grep -E 'ATTR|FINAL|RESULT'; echo EN""D3
+FINAL t=3 frames=200 late=0 lost=0 stalls=0 p50_us=4928 p99_us=6886 max_us=7036 outages=0 outage_frames=0 max_gap_ms=24 abandoned=0 checked=0 wrong=0
+RESULT PASS late_pm=0 tol_pm=20 max_gap_ms=24 recovery_ms=500
+

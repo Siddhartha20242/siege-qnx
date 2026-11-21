@@ -28,6 +28,7 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 | [`forged-messages.md`](forged-messages.md) | Malformed and forged messages: what the pipeline checks, what it does not, and the test results |
 | [`real-images.md`](real-images.md) | The detector on real photographs instead of synthetic noise: where it is right and where it breaks |
 | [`fortress.md`](fortress.md) | One configuration with every defence at once against all 26 scenarios: a clean replication, an earlier worse run, and the open question about why |
+| [`inband-attribution.md`](inband-attribution.md) | The controller asks QNX who used the CPU when it sees a stall (`/proc`, `DCMD_PROC_INFO`) and logs it with `slog2` |
 | [`trace-marks.md`](trace-marks.md) | The controller's own events written into the QNX kernel trace with `TraceEvent`, and who held the CPU before each stall |
 | [`testing-your-program.md`](testing-your-program.md) | How to attack your own real-time program with Siege: the config, the output it must print, and two worked examples |
 | [`docker.md`](docker.md) | The tools container, the experimental builder image, what the CI workflow checks, and why there is no Kubernetes |
