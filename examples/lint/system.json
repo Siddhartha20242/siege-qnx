@@ -1,0 +1,15 @@
+{
+  "pipeline_prio": 10,
+  "shared_server": true,
+  "mutex": "plain",
+  "supervisor": false,
+  "owner_check": false,
+  "hardening": ["isolate"],
+  "neighbours": [
+    {"kind": "cpu_hog", "prio": 20},
+    {"kind": "workflood", "prio": 30},
+    {"kind": "lock_holder"},
+    {"kind": "kill"},
+    {"kind": "name_squat", "after_restart": true}
+  ]
+}

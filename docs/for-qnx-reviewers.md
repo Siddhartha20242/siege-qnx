@@ -1,0 +1,22 @@
+# For QNX reviewers: where to look, and what building this taught me
+
+## Where the QNX-specific work is
+| Area | Files | Page |
+|---|---|---|
+| Message passing and the detector server | `pipeline/detector.c` (`name_attach`, `MsgReceive`, `MsgReply`, `MsgError`, `_msg_info.pid`) | [`server-limit.md`](server-limit.md) |
+| Resource manager publishing live status | `/dev/siege` (`resmgr_attach`, `iofunc`) | [`../README.md`](../README.md) |
+| Security policy as a defence | `tools/gen_secpol.py`, `secpolcompile`, `secpolpush`, `on -T` | [`security-policy.md`](security-policy.md) |
+| CPU budgets | `SCHED_SPORADIC` | [`patterns.md`](patterns.md) |
+| Kernel trace | `TraceEvent` marks from the controller | [`trace-marks.md`](trace-marks.md) |
+| Boot image | `image/ram.build` (`mkifs`, RAM-only) | [`../README.md`](../README.md) |
+| Two targets | aarch64le and x86-64, both in QEMU | [`pc.md`](pc.md) |
+
+## What I would tell the QNX team (only things I hit or measured)
+- **Host tooling is x86-only.** On an Apple Silicon Mac that meant a Linux VM with Rosetta. It is written up in the [codelab](codelab-qnx-on-apple-silicon.md).
+- **Adaptive partitioning is not available in QNX 8.0**, so `SCHED_SPORADIC` budgets were the CPU limit I could use.
+- **A shared server running at its client's priority is easy to overlook.** A flood of expensive requests broke the pipeline while using about 0.4% of the CPU, and CPU isolation and budgets did not help. This is designed behaviour; the gap is that nothing in the configuration says so.
+- **A security-policy priority ceiling had to sit strictly below the pipeline's priority.** An attacker allowed up to equal priority already broke it.
+- **A strict policy can break a defender's own owner check.** See [`name-squatting.md`](name-squatting.md).
+
+## What I have not done
+No hardware run, and nobody at QNX has seen this. All timing is from QEMU.

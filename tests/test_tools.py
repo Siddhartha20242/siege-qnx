@@ -403,3 +403,21 @@ class AdviseDiffTests(unittest.TestCase):
         self.assertIn("DIFFERENT", r.stdout)
         self.assertIn("budget", r.stdout)
         self.assertEqual(self.cli("diff.py", self.a, self.a, "--fail-on-diff").returncode, 0)
+
+
+class LintTests(unittest.TestCase):
+    def test_predictions(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import lint
+        s = {"pipeline_prio": 10, "hardening": [], "neighbours": []}
+        self.assertEqual(lint.predict(s, {"kind": "cpu_hog", "prio": 20})[0], "breaks")
+        self.assertEqual(lint.predict({**s, "hardening": ["isolate"]}, {"kind": "workflood", "prio": 30})[0], "breaks")
+        self.assertEqual(lint.predict({**s, "hardening": ["client-limit"]}, {"kind": "workflood", "prio": 30})[0], "holds")
+        self.assertEqual(lint.predict({**s, "mutex": "plain"}, {"kind": "lock_holder"})[0], "breaks")
+        out = lint.lint({**s, "neighbours": [{"kind": "cpu_hog", "prio": 7}]})
+        self.assertEqual(out[0][1], "unmeasured")
+
+    def test_matrix_check_runs_and_reports_misses(self):
+        r = subprocess.run([PY, os.path.join(ROOT, "scripts", "lint.py"), "--check-matrix"], capture_output=True, text=True)
+        self.assertIn("measured cells match the rules", r.stdout)
+        self.assertIn("consistency check, not independent evidence", r.stdout)
