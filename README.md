@@ -6,6 +6,8 @@ Stress-testing for real-time isolation on QNX 8.0.
 
 **Try it in 10 seconds, with nothing installed:** `./siege show` prints every measured result in your terminal.
 
+**Point it at your own program with one line:** `./siege init mypipe --command "mypipe -d {dur}"` writes a config, then `./siege test` attacks it (details: [`docs/testing-your-program.md`](docs/testing-your-program.md)). Which setting fixed what: `./siege advise`. One-page write-up: [`docs/case-study.md`](docs/case-study.md).
+
 **In one paragraph:** a neighbour process that was given priority 30 spent only about 0.4% of the CPU itself (in a one-second kernel trace), but its requests make the
 shared detector spend a whole CPU on its behalf, and that broke a synthetic stand-in for a camera, detector and controller pipeline on QNX 8.0 in 15 of 15 runs. Removing the server's priority boost
 did not remove the failure (30 of 30); whether priority-ordered queuing or plain serial service is the cause is not yet separated. That is how QNX is designed to behave; Siege measures it, and shows which common

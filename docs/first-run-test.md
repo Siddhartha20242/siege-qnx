@@ -26,6 +26,18 @@ git clone https://github.com/Siddhartha20242/siege-qnx && cd siege-qnx
 ./siege live              # pick "workflood @prio 30", press Run
 ```
 
+## Stopwatch sheet (copy this and fill it in)
+
+| Step | Start | End | Minutes | Stuck? Where |
+|---|---|---|---|---|
+| Read the README top | | | | |
+| `git clone`, `./siege show` | | | | |
+| `./siege advise` | | | | |
+| `./siege doctor` | | | | |
+| Codelab, if you try it: [`codelab-qnx-on-apple-silicon.md`](codelab-qnx-on-apple-silicon.md) | | | | |
+
+Before the first step, write one sentence on what you think the project does. After the README, write it again.
+
 ## What to send back
 
 Open an issue at https://github.com/Siddhartha20242/siege-qnx/issues/new/choose with the "I tried Siege" template, or reply wherever you found this.
