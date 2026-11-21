@@ -11,6 +11,18 @@
 | Boot image | `image/ram.build` (`mkifs`, RAM-only) | [`../README.md`](../README.md) |
 | Two targets | aarch64le and x86-64, both in QEMU | [`pc.md`](pc.md) |
 
+## Three files, with the lines to read
+| File | Lines | What is there |
+|---|---|---|
+| [`pipeline/detector.c`](../pipeline/detector.c) | 148-149 | `MsgReceive(att->chid, &f, sizeof f, &info)`: every request arrives with a `_msg_info` |
+| | 159, 169, 189, 201, 207 | `MsgError(...)` replies: malformed (`EBADMSG`), wrong sender (`EPERM`), over the per-client limit (`EBUSY`), bad request (`EINVAL`) |
+| | 101-120 | `limit_allow`: the per-client token bucket keyed by `info.pid` |
+| | 275 | `name_attach` publishes the detector's service name |
+| [`tools/gen_secpol.py`](../tools/gen_secpol.py) | `policy()` at 39 | builds the security-policy source (connect denial, priority ceiling, name denial); `scripts/build.sh` compiles it with `secpolcompile -m` |
+| [`image/ram.build`](../image/ram.build) | whole file | the `mkifs` buildfile for the RAM-only boot image: kernel, startup script, tools, the programs |
+
+Line numbers are for the current commit and drift as the file changes.
+
 ## What I would tell the QNX team (only things I hit or measured)
 - **Host tooling is x86-only.** On an Apple Silicon Mac that meant a Linux VM with Rosetta. It is written up in the [codelab](codelab-qnx-on-apple-silicon.md).
 - **Adaptive partitioning is not available in QNX 8.0**, so `SCHED_SPORADIC` budgets were the CPU limit I could use.

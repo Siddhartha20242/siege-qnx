@@ -1,8 +1,12 @@
 # Siege
 
+[![ci](https://github.com/Siddhartha20242/siege-qnx/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddhartha20242/siege-qnx/actions/workflows/ci.yml) MIT licence · 61 unit tests (`python3 -m unittest discover -s tests`)
+
 Stress-testing for real-time isolation on QNX 8.0.
 
-**In one sentence:** Siege attacks a QNX real-time pipeline with misbehaving neighbour processes and measures which defence actually protects it. For example, giving the pipeline its own CPU did not stop a priority-30 neighbour (15 of 15 runs failed), while raising the pipeline's priority did (1 of 15).
+> **Limits, up front:** all timing is from QEMU (QNX 8.0 on aarch64, plus an x86-64 replication). One reference pipeline with a synthetic camera. No real-hardware run. Nobody outside the project has run it end to end yet. Details in [Limitations](#limitations).
+
+**In one sentence:** QNX's message server runs requests at the client's priority and does the work on the client's behalf, so a neighbour using about 0.4% of the CPU can break a real-time pipeline. Siege attacks a QNX real-time pipeline with misbehaving neighbour processes and measures which defence actually protects it. For example, giving the pipeline its own CPU did not stop a priority-30 neighbour (15 of 15 runs failed), while raising the pipeline's priority did (1 of 15).
 
 **Try it in 10 seconds, with nothing installed:** `./siege show` prints every measured result in your terminal.
 

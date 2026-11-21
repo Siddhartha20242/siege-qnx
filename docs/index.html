@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siege: real-time isolation tests for QNX</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#57606a;--line:#d0d7de;--red:#cf222e;--grn:#1a7f37;--card:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9da7b3;--line:#30363d;--red:#ff7b72;--grn:#56d364;--card:#161b22}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:.2em 0}.mut{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:16px 0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--grn);font-weight:600}
+a{color:#0969da}@media (prefers-color-scheme:dark){a{color:#58a6ff}}
+img{max-width:100%}
+</style></head><body><main>
+<h1>Siege</h1>
+<p class="mut">Stress-testing for real-time isolation on QNX 8.0</p>
+<p>A QNX server does the work for its clients, so a neighbour using about 0.4% of the CPU can break a real-time pipeline. Siege attacks a pipeline with misbehaving processes and measures which defence protects it.</p>
+<div class="box"><strong>Limits, up front:</strong> all timing is from QEMU. One reference pipeline with a synthetic camera. No real-hardware run. Nobody outside the project has run it end to end yet.</div>
+<h2>The result</h2>
+<p>A priority-30 neighbour flooding the shared detector. Failed runs out of total:</p>
+<table><tr><th>No hardening</th><th>Pipeline outranks neighbour</th><th>Own CPU</th><th>CPU budget</th><th>Per-client limit</th><th>Security policy</th></tr>
+<tr><td class="bad">15/15</td><td class="ok">1/15</td><td class="bad">15/15</td><td class="bad">15/15</td><td class="ok">0/15</td><td class="ok">0/10</td></tr></table>
+<p><img src="headline.svg" alt="Failed runs of a priority-30 message flood under five defences"></p>
+<h2>Look closer</h2>
+<ul>
+<li><a href="report.html">Full report</a>: every attack against every profile, with charts</li>
+<li><a href="live-dashboard.gif">A recorded live run</a></li>
+<li><a href="https://github.com/Siddhartha20242/siege-qnx/blob/main/docs/trace-evidence.md">Kernel trace of the flood</a> · <a href="https://github.com/Siddhartha20242/siege-qnx/blob/main/docs/server-limit.md">Per-client limit</a> · <a href="https://github.com/Siddhartha20242/siege-qnx/blob/main/docs/threads.md">More threads (did not help)</a></li>
+<li><a href="https://github.com/Siddhartha20242/siege-qnx/blob/main/docs/case-study.md">One-page case study</a> · <a href="https://github.com/Siddhartha20242/siege-qnx/blob/main/docs/judging-map.md">Where each question is answered</a></li>
+<li><a href="https://github.com/Siddhartha20242/siege-qnx">Source and codelab on GitHub</a>, MIT licence</li>
+</ul>
+<p class="mut">Run it yourself with Python only: <code>git clone</code> the repository, then <code>./siege show</code>.</p>
+</main></body></html>

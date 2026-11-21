@@ -14,6 +14,7 @@ Where to start depends on what you want. **If you read only two:** [`trace-evide
 | [`server-limit.md`](server-limit.md) | A per-client CPU budget inside the detector: the flood failed 0 of 15 runs with it and 15 of 15 without, and the sweep shows where it stops working |
 | [`lint.md`](lint.md) | `./siege lint`: predict from a system description which attacks will break it, and how well the rules match the measurements (91 of 92, with the one miss kept) |
 | [`for-qnx-reviewers.md`](for-qnx-reviewers.md) | Where the QNX-specific code is, and the friction points and findings I would pass on to the QNX team |
+| [`teach-this.md`](teach-this.md) | A 60 to 90 minute teaching lab for a course: predict, read the data, explain the surprise, with discussion questions and a short answer key |
 | [`case-study.md`](case-study.md) | One page: the question, the design, the results with links to their data, the problems along the way, and what it does not show |
 | [`advise-and-diff.md`](advise-and-diff.md) | `./siege advise` (which setting fixed each attack, with significance) and `./siege diff` (emulator against a board, cell by cell) |
 | [`impact.md`](impact.md) | Who would use Siege, what it changes in practice, and what I am not claiming |
