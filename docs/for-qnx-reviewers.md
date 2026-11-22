@@ -41,3 +41,6 @@ No hardware run, and nobody at QNX has seen this. All timing is from QEMU.
 
 ## The codelab in the QNX codelabs format
 [`../codelab/qnx-8-apple-silicon-qemu.md`](../codelab/qnx-8-apple-silicon-qemu.md) is the Apple Silicon codelab with the metadata block that the public [qnx/codelabs](https://github.com/qnx/codelabs) repository uses (`id`, `categories`, `tags`, `platforms`, `status`). It is generated from the main codelab by `tools/make_claat_codelab.py`, is marked `draft`, has no per-step `Duration:` lines, and has not been rendered with `claat` or submitted there.
+
+## Provenance in result files
+Every result written by `scripts/matrix.py` from now on carries a `provenance` block: the short git commit, whether the working tree had uncommitted changes, and the SHA-256 of the boot image (`build/siege.ifs`) that ran. Older files in `docs/results/` predate this and do not have it, so their image cannot be identified after the fact. Together with `host_load1` this lets a reader tell which code and which image produced a number.

@@ -9,9 +9,25 @@ than the tolerated share of late or lost frames, a silence longer than the
 recovery budget, or a pipeline that never recovered). Single runs are noisy
 under emulation, so the failure rate is the number to look at.
 """
-import argparse, json, os, re, statistics, sys
+import argparse, hashlib, json, os, re, statistics, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qnxconsole import Console, SSHShell
+
+
+def provenance():
+    """Which code and which boot image produced these numbers (recorded in every result)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    def git(*a):
+        try:
+            return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception:
+            return ""
+    img = os.path.join(root, "build", "siege.ifs")
+    sha = ""
+    if os.path.exists(img):
+        sha = hashlib.sha256(open(img, "rb").read()).hexdigest()
+    return dict(commit=git("rev-parse", "--short", "HEAD"), dirty=bool(git("status", "--porcelain")), image_sha256=sha)
+
 
 here = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
@@ -76,6 +92,7 @@ def open_shell():
 
 c = open_shell()
 since_boot = 0
+PROV = provenance()
 try:
     for sc in cfg["scenarios"]:
         if args.only and not any(o in sc["label"] for o in args.only):
@@ -116,7 +133,7 @@ try:
                             outage_ms=int(og.group(1)) if og else None))
         ok = [r for r in res if r]
         results.append(dict(target=args.target_label or (("hardware:" + args.ssh) if args.ssh else "emulator"), profile=args.profile, scenario=sc["label"], atk=sc.get("attacker", ""),
-                            atk_prio=sc.get("prio", 10), extra=sc.get("env", {}), host_load1=round(load1, 2), runs=res, **({"unparsed": unparsed} if unparsed else {})))
+                            atk_prio=sc.get("prio", 10), extra=sc.get("env", {}), host_load1=round(load1, 2), provenance=PROV, runs=res, **({"unparsed": unparsed} if unparsed else {})))
         print(f"{sc['label']:30} fail {sum(r['fail'] for r in ok) + len(unparsed)}/{len(res)}  "
               f"worst_max_ms={max((r['max'] for r in ok), default=0)/1000:.1f}  "
               f"median_p50_ms={statistics.median([r['p50'] for r in ok])/1000 if ok else 0:.1f}  "

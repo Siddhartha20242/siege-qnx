@@ -421,3 +421,15 @@ class LintTests(unittest.TestCase):
         r = subprocess.run([PY, os.path.join(ROOT, "scripts", "lint.py"), "--check-matrix"], capture_output=True, text=True)
         self.assertIn("measured cells match the rules", r.stdout)
         self.assertIn("consistency check, not independent evidence", r.stdout)
+
+
+class ProvenanceTests(unittest.TestCase):
+    def test_provenance_has_commit_and_flags(self):
+        import ast, pathlib
+        src = pathlib.Path(__file__).resolve().parent.parent.joinpath("scripts", "matrix.py").read_text()
+        fn = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "provenance"][0]
+        ns = {"__file__": str(pathlib.Path(__file__).resolve().parent.parent / "scripts" / "matrix.py")}
+        exec("import hashlib, os, subprocess\n" + ast.get_source_segment(src, fn), ns)
+        p = ns["provenance"]()
+        self.assertEqual(set(p), {"commit", "dirty", "image_sha256"})
+        self.assertIsInstance(p["dirty"], bool)
