@@ -11,5 +11,5 @@ The example file predicts that a CPU hog at priority 20 is contained by giving t
 - **The rules are the findings in [`patterns.md`](patterns.md) written as code, and they were written after the measurements.** `--check-matrix` compares them with the main matrix: 91 of 92 measured cells match, but that is a consistency check, not independent evidence.
 - **The one miss is kept.** The rules predict a priority-10 "AI neighbour" breaks a priority-10 pipeline with no hardening, like a CPU hog does. It measured 0 of 15. I did not tune the rule to hide this.
 - A neighbour priority outside 5, 10, 20 and 30 is reported as unmeasured rather than guessed.
-- A real test of the rules needs scenarios not used to write them. That has not been done.
+- A small blind check was done: 5 predictions at priorities 9 and 15 were committed before the runs, and all 5 matched in QEMU ([`../examples/blind/README.md`](../examples/blind/README.md)). It is small, and four of the five follow from one rule.
 - It does not replace `./siege test`. It only says what to test first.
