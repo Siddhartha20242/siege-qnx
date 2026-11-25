@@ -1,0 +1,40 @@
+{
+ "note": "Written by scripts/lint.py rules BEFORE any run at these priorities (none of 9 or 15 appears in docs/results). Pipeline priority 10.",
+ "predictions": [
+  {
+   "kind": "cpu_hog",
+   "prio": 15,
+   "profile": "none",
+   "predicted": "breaks",
+   "reason": "attacker priority 15 is at or above the pipeline's 10 and nothing contains it"
+  },
+  {
+   "kind": "cpu_hog",
+   "prio": 15,
+   "profile": "isolate",
+   "predicted": "holds",
+   "reason": "own CPU or a CPU budget contains CPU contention"
+  },
+  {
+   "kind": "cpu_hog",
+   "prio": 9,
+   "profile": "none",
+   "predicted": "holds",
+   "reason": "attacker priority 9 is below the pipeline's 10"
+  },
+  {
+   "kind": "workflood",
+   "prio": 15,
+   "profile": "none",
+   "predicted": "breaks",
+   "reason": "the shared server works for a higher-priority client; own CPU and CPU budgets do not stop it"
+  },
+  {
+   "kind": "workflood",
+   "prio": 9,
+   "profile": "none",
+   "predicted": "holds",
+   "reason": "attacker is not above the pipeline"
+  }
+ ]
+}

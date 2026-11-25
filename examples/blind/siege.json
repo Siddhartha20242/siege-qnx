@@ -1,0 +1,14 @@
+{
+  "deadline_ms": 20,
+  "tolerance_permille": 20,
+  "recovery_ms": 500,
+  "duration_s": 5,
+  "runs": 10,
+  "profiles": ["none", "isolate"],
+  "scenarios": [
+    {"label": "cpu hog   @prio 15", "attacker": "cpu", "prio": 15, "expect": {"none": "fail", "isolate": "pass"}},
+    {"label": "cpu hog   @prio 9", "attacker": "cpu", "prio": 9, "expect": {"none": "pass"}},
+    {"label": "workflood @prio 15", "attacker": "workflood", "prio": 15, "expect": {"none": "fail"}},
+    {"label": "workflood @prio 9", "attacker": "workflood", "prio": 9, "expect": {"none": "pass"}}
+  ]
+}
