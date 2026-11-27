@@ -417,7 +417,7 @@ Each scenario can declare what it is expected to do under each profile in
 
 ```sh
 scripts/matrix.py --profile prio --json prio.json
-scripts/junit.py prio.json --out junit.xml      # exit code 1 on any mismatch
+scripts/junit.py prio.json --out junit.xml      # exit 1 on a mismatch, 2 if runs were missing (incomplete evidence)
 ```
 
 `junit.py` writes JUnit XML and exits non-zero when a case does not match its

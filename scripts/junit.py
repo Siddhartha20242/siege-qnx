@@ -13,7 +13,10 @@ The default expectation is "pass". A case is observed as "pass" when at most
 --max-fail-rate of its runs failed (default 0.2), otherwise "fail". The case
 passes when the observation matches the expectation, so a regression (an
 expected pass that now fails) and an unexpected fix both break the build and
-get a human to look. Exit code: 0 if every case matched, 1 otherwise.
+get a human to look. A case with runs that produced no parsable result is INCOMPLETE: those runs
+count as failures, and even when the case matches its expectation the exit code is 2, not 0, so
+a broken harness cannot pass as a clean build. Exit code: 0 if every case matched with complete
+evidence, 1 if any case mismatched, 2 if all matched but some had missing runs.
 """
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -48,6 +51,7 @@ rows = list(best.values())
 
 suites = {}
 mismatches = 0
+incomplete = []
 for r in rows:
     runs = [x for x in r["runs"] if x]
     n = len(r["runs"])
@@ -60,6 +64,8 @@ for r in rows:
     suites.setdefault(r["profile"], []).append((r["scenario"].strip(), ok, wanted, observed, detail))
     if not ok:
         mismatches += 1
+    if len(runs) < n:
+        incomplete.append((r['profile'], r['scenario'].strip(), n - len(runs), n))
 
 out = ['<?xml version="1.0" encoding="UTF-8"?>', "<testsuites>"]
 for profile, cases in suites.items():
@@ -83,4 +89,6 @@ for profile, cases in suites.items():
     for name, ok, wanted, observed, detail in cases:
         if not ok:
             print(f"  MISMATCH [{profile}] {name}: expected {wanted.upper()}, observed {observed.upper()} ({detail})")
-sys.exit(1 if mismatches else 0)
+for profile, name, missing, n in incomplete:
+    print(f"  INCOMPLETE [{profile}] {name}: {missing} of {n} runs gave no parsable result (counted as failures)")
+sys.exit(1 if mismatches else (2 if incomplete else 0))

@@ -103,6 +103,15 @@ class Tools(unittest.TestCase):
         self.assertIn("MISMATCH [prio] cpu hog @prio 20", r.stdout)
         self.assertEqual(read(out).count("<failure"), 1)
 
+    def test_junit_exits_2_when_matching_cases_have_missing_runs(self):
+        rows = json.loads(read(self.files[1]))
+        rows[1]["runs"][0] = None                                # one run produced no parsable result
+        write_json(self.files[1], rows)
+        out = os.path.join(self.tmp, "j4.xml")
+        r = self.sh("junit.py", *self.files, "--config", self.cfg, "--out", out)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("INCOMPLETE", r.stdout)
+
     def test_junit_keeps_the_entry_with_more_runs(self):
         extra = os.path.join(self.tmp, "deep.json")
         write_json(extra, [entry("none", "cpu hog @prio 20", "cpu", 20,
