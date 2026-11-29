@@ -344,7 +344,10 @@ class SecpolDocTests(unittest.TestCase):
 
 class DevOpsFilesTests(unittest.TestCase):
     def test_workflow_parses_and_only_uses_real_commands(self):
-        import yaml
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML is not installed (the tests job installs it)")
         with open(os.path.join(ROOT, ".github", "workflows", "ci.yml")) as f:
             wf = yaml.safe_load(f)
         self.assertEqual(set(wf["jobs"]), {"tests", "evidence", "docker"})
