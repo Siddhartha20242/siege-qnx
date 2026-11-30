@@ -445,3 +445,31 @@ class ProvenanceTests(unittest.TestCase):
         p = ns["provenance"]()
         self.assertEqual(set(p), {"commit", "dirty", "image_sha256"})
         self.assertIsInstance(p["dirty"], bool)
+
+
+class GateEdgeCaseTests(unittest.TestCase):
+    def run_tool(self, script, *args):
+        import subprocess, sys
+        return subprocess.run([sys.executable, os.path.join(ROOT, "scripts", script), *args], capture_output=True, text=True)
+
+    def test_ci_refuses_to_pass_with_no_results(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "e.json"); open(f, "w").write("[]")
+            r = self.run_tool("junit.py", f, "--out", os.path.join(d, "x.xml"))
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("checked nothing", r.stderr)
+
+    def test_ci_and_lint_report_bad_json_without_a_traceback(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "b.json"); open(f, "w").write("not json")
+            for script, args in (("junit.py", [f, "--out", os.path.join(d, "x.xml")]), ("lint.py", [f])):
+                r = self.run_tool(script, *args)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertNotIn("Traceback", r.stderr)
+
+    def test_lint_needs_neighbours(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "s.json"); open(f, "w").write("{}")
+            r = self.run_tool("lint.py", f)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("neighbours", r.stderr)

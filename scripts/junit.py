@@ -39,7 +39,12 @@ if os.path.exists(args.config):
 
 rows = []
 for f in args.files:
-    rows += json.load(open(f))
+    try:
+        rows += json.load(open(f))
+    except (OSError, ValueError) as e:
+        sys.exit(f"ci: cannot read {f} as JSON results ({e})")
+if not rows:
+    sys.exit("ci: no results in the given files; refusing to pass a gate that checked nothing")
 rows = [r for r in rows if not args.only_profile or r["profile"] in args.only_profile]
 
 best = {}                                    # same (profile, scenario) in several files: keep the one with more valid runs (a tie goes to the later file)

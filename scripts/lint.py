@@ -133,7 +133,12 @@ def main():
         return
     if not a.system:
         sys.exit("lint: give a system description (see examples/lint/system.json) or --check-matrix")
-    system = json.load(open(a.system))
+    try:
+        system = json.load(open(a.system))
+    except (OSError, ValueError) as e:
+        sys.exit(f"lint: cannot read {a.system} as JSON ({e})")
+    if not system.get("neighbours"):
+        sys.exit("lint: the system description has no \"neighbours\" to check (see examples/lint/system.json)")
     for n, v, why in lint(system):
         print(f"{v.upper():10} {n['kind']} @prio {n.get('prio', '-')}: {why}  [{EVIDENCE.get(n['kind'], '-')}]")
     print("\nA prediction is a rule from QEMU measurements on one reference pipeline. Test the real system with ./siege test.")
