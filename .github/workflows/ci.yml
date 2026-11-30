@@ -11,8 +11,8 @@ jobs:
   tests:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install numpy==1.26.4 pyyaml==6.0.2
@@ -26,8 +26,8 @@ jobs:
   evidence:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Evidence consistency, main matrix
@@ -36,7 +36,7 @@ jobs:
         run: python3 scripts/junit.py --config examples/secpol/siege.json examples/secpol/results/*.json --out junit-secpol.xml
       - name: Build the report from the saved results
         run: ./siege report $(python3 scripts/results_files.py) --out report-ci
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: evidence
           path: |
@@ -47,7 +47,7 @@ jobs:
   docker:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Tools image builds and runs
         run: |
           docker build -t siege .
