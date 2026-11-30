@@ -1,6 +1,6 @@
 # Siege
 
-[![ci](https://github.com/Siddhartha20242/siege-qnx/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddhartha20242/siege-qnx/actions/workflows/ci.yml) MIT licence · 61 unit tests (`python3 -m unittest discover -s tests`)
+[![ci](https://github.com/Siddhartha20242/siege-qnx/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddhartha20242/siege-qnx/actions/workflows/ci.yml) MIT licence · 66 unit tests (`python3 -m unittest discover -s tests`)
 
 Stress-testing for real-time isolation on QNX 8.0.
 
