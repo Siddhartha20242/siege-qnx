@@ -36,7 +36,7 @@ jobs:
         run: python3 scripts/junit.py --config examples/secpol/siege.json examples/secpol/results/*.json --out junit-secpol.xml
       - name: Build the report from the saved results
         run: ./siege report $(python3 scripts/results_files.py) --out report-ci
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: evidence
           path: |
