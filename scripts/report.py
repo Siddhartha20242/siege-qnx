@@ -54,7 +54,12 @@ order = [s["label"] for s in cfg.get("scenarios", [])]
 
 rows = []
 for f in args.files:
-    rows += json.load(open(f))
+    try:
+        rows += json.load(open(f))
+    except (OSError, ValueError) as e:
+        sys.exit(f"report: cannot read {f} as JSON results ({e})")
+if not rows:
+    sys.exit("report: no results in the given files")
 profiles = [p for p in PROFILE_ORDER if any(r["profile"] == p for r in rows)]
 scenarios = []
 for r in rows:

@@ -46,7 +46,12 @@ CHANNELS = [
 
 rows = []
 for f in args.files:
-    rows += json.load(open(f))
+    try:
+        rows += json.load(open(f))
+    except (OSError, ValueError) as e:
+        sys.exit(f"testreport: cannot read {f} as JSON results ({e})")
+if not rows:
+    sys.exit("testreport: no results in the given files")
 best = {}
 for r in rows:
     k = (r["scenario"], r["profile"])

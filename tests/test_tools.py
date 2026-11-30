@@ -473,3 +473,22 @@ class GateEdgeCaseTests(unittest.TestCase):
             r = self.run_tool("lint.py", f)
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("neighbours", r.stderr)
+
+    def test_show_counts_unparsed_runs_as_failures(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "n.json")
+            json.dump([{"profile": "none", "scenario": "x", "runs": [None, None]},
+                       {"profile": "none", "scenario": "y", "runs": [{"fail": False}, None]}], open(f, "w"))
+            r = self.run_tool("show.py", f)
+            self.assertIn("2/2", r.stdout)
+            self.assertIn("1/2", r.stdout)
+
+    def test_report_tools_reject_bad_and_empty_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = os.path.join(d, "b.json"); open(bad, "w").write("nope")
+            empty = os.path.join(d, "e.json"); open(empty, "w").write("[]")
+            for script in ("report.py", "testreport.py"):
+                for f in (bad, empty):
+                    r = self.run_tool(script, f, "--out", os.path.join(d, "o"))
+                    self.assertNotEqual(r.returncode, 0, script + " " + f)
+                    self.assertNotIn("Traceback", r.stderr)

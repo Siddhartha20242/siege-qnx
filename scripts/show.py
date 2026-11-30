@@ -35,12 +35,13 @@ def load(files):
             if not isinstance(e, dict) or "runs" not in e or "scenario" not in e:
                 continue
             runs = [r for r in e["runs"] if isinstance(r, dict) and "fail" in r]
-            if not runs:
+            missing = sum(1 for r in e["runs"] if r is None)      # a run with no parsable result counts as a failure, as in the runner and `ci`
+            if not runs and not missing:
                 continue
             if e["scenario"] not in table:
                 table[e["scenario"]] = {}
                 order.append(e["scenario"])
-            table[e["scenario"]][e["profile"]] = (sum(bool(r["fail"]) for r in runs), len(runs))
+            table[e["scenario"]][e["profile"]] = (sum(bool(r["fail"]) for r in runs) + missing, len(runs) + missing)
     return table, order
 
 
