@@ -12,7 +12,7 @@ exact test, default alpha 0.05). Profiles with too few runs to show a difference
 """
 import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from show import load, main_files, LEGEND
+from show import load, main_files
 from stats import fisher_two_sided
 
 MAX_FAIL = 0.2
@@ -27,7 +27,7 @@ def advise(table, order, baseline="none", alpha=0.05):
         bf, bn = row[baseline]
         if bf / bn <= MAX_FAIL:
             continue
-        fixes, partial, nofix, untested = [], [], [], []
+        fixes, partial, nofix = [], [], []
         for p, (f, n) in row.items():
             if p == baseline:
                 continue

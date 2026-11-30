@@ -12,7 +12,7 @@ attacker the network has never seen.
 Baseline: a plain rule on the same runs, alarming if any of the first K seconds was silent, had more
 than 2% late or lost frames, or had a p99 over the deadline.
 """
-import argparse, collections, json, os, sys
+import argparse, collections, json, os
 
 ap = argparse.ArgumentParser()
 ap.add_argument("files", nargs="+")

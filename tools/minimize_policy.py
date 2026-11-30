@@ -13,7 +13,7 @@ restarting a process, so an ability it never uses is one this pipeline does not 
 failed, or that the compiler refused to build, is kept. The result is a policy that is
 tight for what we tried and says nothing about code paths we did not run.
 """
-import json, os, re, sys, time
+import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_secpol import ABILITIES, PROBE_OUT, LEAST_FILE, policy
 

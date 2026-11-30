@@ -11,7 +11,7 @@ map per attack, and the raw runs as docs/landscape.json.
 The point is the shape of the boundary, not any single cell: it shows how much
 priority margin the pipeline needs, and whether equal priorities are safe.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 from qnxconsole import Console

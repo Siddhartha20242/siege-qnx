@@ -25,7 +25,7 @@ tested with stratified 5-fold cross-validation, because lock inversion and dead 
 come from a single scenario and cannot be held out; (3) both are compared with a plain rule
 that needs no learning.
 """
-import argparse, collections, glob, json, math, os, sys
+import argparse, collections, json, math, os, sys
 import numpy as np
 
 here = os.path.dirname(os.path.abspath(__file__))
